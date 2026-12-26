@@ -33,7 +33,6 @@ export function useComposerProviderRuntimeSync(
     selectedRepoTarget
   } = groups.runtimeTargetSelection
   const {
-    promptCaretFrameRef,
     selectedRepoPath,
     setCheckedHooksContextKey,
     setSelectedRepoSlug,
@@ -151,24 +150,6 @@ export function useComposerProviderRuntimeSync(
     ]
   )
 
-  const cancelPromptCaretFrame = useCallback((): void => {
-    if (promptCaretFrameRef.current === null) {
-      return
-    }
-    cancelAnimationFrame(promptCaretFrameRef.current)
-    promptCaretFrameRef.current = null
-  }, [promptCaretFrameRef])
-
-  const handleComposerNodeChange = useCallback(
-    (node: HTMLDivElement | null): void => {
-      // Why: cancel the queued caret restoration once the composer root (its target's ancestor) leaves the DOM.
-      if (!node) {
-        cancelPromptCaretFrame()
-      }
-    },
-    [cancelPromptCaretFrame]
-  )
-
   const hookCheckRef = useRef<{
     key: string
     promise: Promise<HookCheckResult>
@@ -260,8 +241,6 @@ export function useComposerProviderRuntimeSync(
   return {
     persistSetupAgentStartupPolicy,
     handleSetupAgentStartupPolicyChange,
-    cancelPromptCaretFrame,
-    handleComposerNodeChange,
     loadHookCheckForRepo,
     commitHookCheckIfCurrent
   }

@@ -29,13 +29,13 @@ import {
   collectWorktreePrItemRefs,
   hasOpenOrUnverifiedReviewHold,
   normalizePathForContainment
-} from './workspace-cleanup-bot-holds'
-import { readBotItemsCleanupHolds } from './workspace-cleanup-bot-item-holds'
+} from './scan/workspace-cleanup-bot-holds'
+import { readBotItemsCleanupHolds } from './scan/workspace-cleanup-bot-item-holds'
 import {
   readCleanupUsageLimitWaitForController,
   resolvePublishedUsageLimitState
 } from '../../native-chat/agent-session-wire/recovery/structured-agent-session-usage-limit-disposition'
-import { readBotOrchestrationSnapshot } from './workspace-cleanup-bot-orchestration'
+import { readBotOrchestrationSnapshot } from './scan/workspace-cleanup-bot-orchestration'
 import {
   createBotUsageLimitHoldChecker,
   type BotUsageLimitHoldHost
@@ -232,6 +232,13 @@ describe('bot worktree auto-cleanup mandatory safety invariants', () => {
         repo,
         prCache,
         worktree: {
+          suppressedGitHubPR: null,
+          linkedWorkItem: null,
+          linkedTaskSourceContext: null,
+          linkedGitLabMR: null,
+          linkedBitbucketPR: null,
+          linkedAzureDevOpsPR: null,
+          linkedGiteaPR: null,
           branch: 'refs/heads/bot/pr-42',
           linkedPR: 42,
           linkedItems: [{ provider: 'github', type: 'pr', number: 42, repoId: 'repo-1' }]
@@ -244,6 +251,13 @@ describe('bot worktree auto-cleanup mandatory safety invariants', () => {
         repo,
         prCache,
         worktree: {
+          suppressedGitHubPR: null,
+          linkedWorkItem: null,
+          linkedTaskSourceContext: null,
+          linkedGitLabMR: null,
+          linkedBitbucketPR: null,
+          linkedAzureDevOpsPR: null,
+          linkedGiteaPR: null,
           branch: 'refs/heads/bot/pr-42',
           linkedPR: 42,
           linkedItems: [{ provider: 'github', type: 'pr', number: 42, repoId: 'repo-other' }]
@@ -256,6 +270,13 @@ describe('bot worktree auto-cleanup mandatory safety invariants', () => {
         repo,
         prCache,
         worktree: {
+          suppressedGitHubPR: null,
+          linkedWorkItem: null,
+          linkedTaskSourceContext: null,
+          linkedGitLabMR: null,
+          linkedBitbucketPR: null,
+          linkedAzureDevOpsPR: null,
+          linkedGiteaPR: null,
           branch: 'refs/heads/bot/pr-42',
           linkedPR: 42,
           linkedItems: [
@@ -286,6 +307,13 @@ describe('bot worktree auto-cleanup mandatory safety invariants', () => {
         repo,
         prCache,
         worktree: {
+          suppressedGitHubPR: null,
+          linkedWorkItem: null,
+          linkedTaskSourceContext: null,
+          linkedGitLabMR: null,
+          linkedBitbucketPR: null,
+          linkedAzureDevOpsPR: null,
+          linkedGiteaPR: null,
           branch: 'refs/heads/bot/pr-42',
           linkedPR: 42,
           linkedItems: [
@@ -311,6 +339,13 @@ describe('bot worktree auto-cleanup mandatory safety invariants', () => {
         repo,
         prCache,
         worktree: {
+          suppressedGitHubPR: null,
+          linkedWorkItem: null,
+          linkedTaskSourceContext: null,
+          linkedGitLabMR: null,
+          linkedBitbucketPR: null,
+          linkedAzureDevOpsPR: null,
+          linkedGiteaPR: null,
           branch: 'refs/heads/bot/pr-42',
           linkedPR: 42,
           linkedItems: [{ provider: 'gitlab', type: 'mr', number: 42 }]
