@@ -16,7 +16,7 @@ on:
     tags: ['lite-v*']
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   mac:
@@ -95,3 +95,24 @@ jobs:
             dist/orca-lite-mac-${{ matrix.arch }}-Orca.app.zip
             dist/*.dmg
             dist/*.zip
+
+  release:
+    needs: mac
+    if: startsWith(github.ref, 'refs/tags/lite-v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download macOS artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          merge-multiple: true
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            artifacts/*.dmg
+            artifacts/*.zip
