@@ -64,7 +64,7 @@ export const ghPullRequestsAndWorkItemsApi = {
     reason: GitHubPRRefreshReason
     priority?: number
   }) => ipcRenderer.invoke('gh:enqueuePRRefresh', args),
-  reportVisiblePRRefreshCandidates: async () => {},
+  reportVisiblePRRefreshCandidates: () => Promise.resolve(false),
   onPRRefreshBackendReady: (listener: () => void): (() => void) => {
     prRefreshBackendReadyListeners.add(listener)
     if (prRefreshBackendIncarnation) {
