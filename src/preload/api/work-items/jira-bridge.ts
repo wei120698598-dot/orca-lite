@@ -20,7 +20,7 @@ export const jiraApi = {
 
   selectSite: (args: { siteId: string }) => ipcRenderer.invoke('jira:selectSite', args),
 
-  status: () => ipcRenderer.invoke('jira:status'),
+  status: () => Promise.resolve({ connected: false, viewer: null }),
 
   readStatus: () => ipcRenderer.invoke('jira:readStatus'),
 

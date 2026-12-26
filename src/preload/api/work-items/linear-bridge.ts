@@ -18,7 +18,7 @@ export const linearApi = {
   selectWorkspace: (args: { workspaceId: string }) =>
     ipcRenderer.invoke('linear:selectWorkspace', args),
 
-  status: () => ipcRenderer.invoke('linear:status'),
+  status: () => Promise.resolve({ connected: false, viewer: null }),
 
   testConnection: (args?: { workspaceId?: string }) =>
     ipcRenderer.invoke('linear:testConnection', args),
