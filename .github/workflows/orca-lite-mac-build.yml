@@ -28,21 +28,25 @@ jobs:
           - arch: x64
             runner: macos-15-intel
     runs-on: ${{ matrix.runner }}
-    if: github.event_name == 'push' || inputs.arch == matrix.arch
     steps:
       - uses: actions/checkout@v4
+        if: github.event_name == 'push' || inputs.arch == matrix.arch
 
       - uses: actions/setup-node@v4
+        if: github.event_name == 'push' || inputs.arch == matrix.arch
         with:
           node-version: 24
 
       - name: Enable pnpm
+        if: github.event_name == 'push' || inputs.arch == matrix.arch
         run: corepack enable
 
       - name: Install dependencies
+        if: github.event_name == 'push' || inputs.arch == matrix.arch
         run: bash .github/scripts/install-desktop-dependencies.sh
 
       - name: Setup signing keychain
+        if: github.event_name == 'push' || inputs.arch == matrix.arch
         env:
           MAC_CERTS: ${{ secrets.MAC_CERTS }}
           MAC_CERTS_PASSWORD: ${{ secrets.MAC_CERTS_PASSWORD }}
@@ -58,6 +62,7 @@ jobs:
           rm -f "$RUNNER_TEMP/certs.p12"
 
       - name: Build and sign
+        if: github.event_name == 'push' || inputs.arch == matrix.arch
         env:
           CSC_NAME: 'Orca Lite Local Signing (LITELOCAL01)'
           ORCA_COMPUTER_MACOS_SIGN_IDENTITY: 'Orca Lite Local Signing (LITELOCAL01)'
@@ -65,17 +70,20 @@ jobs:
         run: pnpm build:mac dmg zip --${{ matrix.arch }}
 
       - name: Verify signature
+        if: github.event_name == 'push' || inputs.arch == matrix.arch
         run: |
           codesign --verify --deep --strict "dist/mac-${{ matrix.arch }}/Orca.app"
           codesign -dvvv "dist/mac-${{ matrix.arch }}/Orca.app" 2>&1 | grep -E 'Authority|Signature|TeamIdentifier|CDHash'
 
       - name: Package app bundle
+        if: github.event_name == 'push' || inputs.arch == matrix.arch
         run: |
           ditto -c -k --sequesterRsrc --keepParent \
             "dist/mac-${{ matrix.arch }}/Orca.app" \
             "dist/orca-lite-mac-${{ matrix.arch }}-Orca.app.zip"
 
       - uses: actions/upload-artifact@v4
+        if: github.event_name == 'push' || inputs.arch == matrix.arch
         with:
           name: orca-lite-mac-${{ matrix.arch }}
           if-no-files-found: error
