@@ -13,6 +13,9 @@ export function createLocalBuildVersion(baseVersion, timestamp, commit) {
   if (!sanitizedCommit) {
     throw new Error('Git commit identity is empty.')
   }
+  if (baseVersion.endsWith('-lite')) {
+    return baseVersion
+  }
   const suffix = `local.${timestamp}.${sanitizedCommit}`
   return baseVersion.includes('-') ? `${baseVersion}.${suffix}` : `${baseVersion}-${suffix}`
 }
