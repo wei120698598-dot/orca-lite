@@ -2,12 +2,12 @@
 set -euo pipefail
 
 # Sync upstream/main into local main (ff-only) and optionally push origin/main.
-# Then merge main into feature/orca-lite so Lite stays cleanly separated from upstream.
+# Then merge main into lite/main so Lite stays cleanly separated from upstream.
 
 UPSTREAM_REMOTE="${UPSTREAM_REMOTE:-upstream}"
 ORIGIN_REMOTE="${ORIGIN_REMOTE:-origin}"
 MIRROR_BRANCH="${MIRROR_BRANCH:-main}"
-LITE_BRANCH="${LITE_BRANCH:-feature/orca-lite}"
+LITE_BRANCH="${LITE_BRANCH:-lite/main}"
 
 if [[ -n "$(git status --porcelain)" ]]; then
   echo "Working tree is not clean. Commit or stash changes before syncing." >&2
