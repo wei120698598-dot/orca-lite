@@ -1,3 +1,4 @@
+import { githubCompatApi } from '../../../runtime/github-compat'
 import { readAppRuntimeStatuses } from '@/store/slices/runtime-status/views/app-runtime-status-binding'
 import { capturePRCheckContract } from '@/lib/source-control/checks/pr-check-observation-contract'
 import type { RuntimeClientTarget } from '../../../../../shared/remote-runtime/host-catalog/runtime-client-target'
@@ -157,8 +158,8 @@ export function startPullRequestLookup(args: {
             }
             const reason = options?.reason ?? 'manual'
             const requestOptions = options?.userRefresh === true ? { userRefresh: true } : {}
-            const response = window.api.gh.refreshPRNow
-              ? await window.api.gh.refreshPRNow({ candidate, reason, ...requestOptions })
+            const response = githubCompatApi.refreshPRNow
+              ? await githubCompatApi.refreshPRNow({ candidate, reason, ...requestOptions })
               : await lookupPRForBranchOverIpc(candidate, reason, {
                   ...requestOptions,
                   repoOwnerExecutionHostId: options?.repoOwnerExecutionHostId

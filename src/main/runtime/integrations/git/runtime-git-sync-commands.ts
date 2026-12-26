@@ -28,7 +28,7 @@ import type {
   LocalBaseBranchSyncScope,
   LocalBaseBranchSyncStatus
 } from '../../../git/worktrees/creation/local-base-branch-sync-commands'
-import { fetchGitHubForkParent } from '../../../github/client/fetch/repo-slug-upstream'
+import { fetchGitHubForkParent } from '../../../github-compat'
 import {
   localGitOptionsForTarget,
   requireLocalRuntimeGitRoute,

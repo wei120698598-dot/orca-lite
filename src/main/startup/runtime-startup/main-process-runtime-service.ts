@@ -9,7 +9,7 @@ import {
   setBeforeRuntimeEnvironmentRemoval
 } from '../../ipc/runtime-environments/catalog/runtime-environment-removal-hooks'
 import { wireRecipeWorkspaceRemoval } from '../../ephemeral-vm/recipe-workspace-removal-wiring'
-import { wireGitHubIssueLinkTitleFill } from '../../github/workspace-links/github-issue-link-title-wiring'
+import { wireGitHubIssueLinkTitleFill } from '../../github-compat'
 import {
   applySessionSearchSettingsChange,
   installChildSessionSearchService

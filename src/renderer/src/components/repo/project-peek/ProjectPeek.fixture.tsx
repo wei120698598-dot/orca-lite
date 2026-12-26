@@ -1,3 +1,4 @@
+import { githubCompatApi } from '../../../runtime/github-compat'
 import { useAppStore } from '@/store'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import type { RepoUpdate } from '@/store/repos/repo-state'
@@ -411,11 +412,11 @@ export const slowHostUpload = defineFixture({
   store: SLOW_HOST_STORE,
   setup: () => {
     // Slow enough to press Reset or Undo before it resolves.
-    window.api.gh.repoSlug = async () => {
+    githubCompatApi.repoSlug = async () => {
       await new Promise((resolve) => setTimeout(resolve, 1000))
       return { owner: 'stablyai', repo: 'orca' }
     }
-    window.api.gh.repoUpstream = async () => null
+    githubCompatApi.repoUpstream = async () => null
   },
   render: () => <Peek repo={uploadRepo} />,
   interact: openImageTab

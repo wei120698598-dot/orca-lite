@@ -1,14 +1,12 @@
+import { githubCompatApi } from '../../../runtime/github-compat'
 import type { StateCreator } from 'zustand'
 import type {
-  CreateHostedReviewResult,
-  CreateStackedHostedReviewResult,
   HostedReviewCreationEligibility,
   HostedReviewCreationEligibilityArgs,
   HostedReviewInfo
 } from '../../../../../shared/source-control/hosted-review/hosted-review-contracts'
 import { callRuntimeRpc } from '@/runtime/rpc/calls/runtime-rpc-call'
 import type { AppState } from '../../types'
-import { deferAsyncActions } from '../../lazy-async-slice-actions'
 import { nextLookupGeneration } from './refresh/lookup-generation-sequence'
 import {
   getHostedReviewCacheKey,
@@ -29,8 +27,6 @@ import {
   shouldRefetchGitHubScopedResultForNoHint,
   withCreationEligibilityTimeout,
   withHostedReviewCacheEntry,
-  type CreateHostedReviewStoreInput,
-  type CreateStackedHostedReviewStoreInput,
   type HostedReviewCacheEntry,
   type HostedReviewFetchOptions
 } from './hosted-review-cache-state'
@@ -49,14 +45,6 @@ export type HostedReviewSlice = {
   getHostedReviewCreationEligibility: (
     args: HostedReviewCreationEligibilityArgs
   ) => Promise<HostedReviewCreationEligibility>
-  createHostedReview: (
-    repoPath: string,
-    input: CreateHostedReviewStoreInput
-  ) => Promise<CreateHostedReviewResult>
-  createStackedHostedReview: (
-    repoPath: string,
-    input: CreateStackedHostedReviewStoreInput
-  ) => Promise<CreateStackedHostedReviewResult>
   fetchHostedReviewForBranch: (
     repoPath: string,
     branch: string,
@@ -89,19 +77,13 @@ export const createHostedReviewSlice: StateCreator<AppState, [], [], HostedRevie
       )
     }
     return withCreationEligibilityTimeout(
-      window.api.hostedReview.getCreationEligibility({
+      githubCompatApi.getCreationEligibility({
         ...args,
         repoId: repo?.id ?? args.repoId,
         connectionId: repo?.connectionId ?? null
       })
     )
   },
-
-  // User-triggered PR creation loads its runtime capability checks on first use.
-  ...deferAsyncActions(
-    () => import('./hosted-review-creation').then((m) => m.createHostedReviewCreation(get)),
-    ['createHostedReview', 'createStackedHostedReview']
-  ),
 
   fetchHostedReviewForBranch: async (
     repoPath,

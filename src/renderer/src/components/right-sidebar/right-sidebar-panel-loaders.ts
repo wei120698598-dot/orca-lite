@@ -5,11 +5,9 @@ export const rightSidebarPanelLoaders = {
   explorer: () => import('./file-explorer/panel/FileExplorer'),
   folderSourceControl: () => import('./folder-workspaces/FolderWorkspaceSourceControlPanel'),
   sourceControl: () => import('./source-control/panel/SourceControl'),
-  checks: () => import('./checks-panel/ChecksPanel'),
   ports: () => import('./ports/PortsPanel'),
   vault: () => import('./ai-vault/panel/AiVaultSidebarPanel'),
   workspaces: () => import('./folder-workspaces/FolderWorkspaceWorktreesPanel'),
-  prChecks: () => import('./hosted-review/folder-checks/FolderWorkspacePrChecksPanel'),
   botActivity: () => import('../bots/panel/BotActivityPanel'),
   botConnectors: () => import('../bots/connectors/BotConnectorsPanel'),
   botChats: () => import('../bots/chats/BotChatsPanel'),
@@ -35,9 +33,6 @@ export function preloadRightSidebarPanel(
           : rightSidebarPanelLoaders.sourceControl()
       ).catch(ignore)
       break
-    case 'checks':
-      void rightSidebarPanelLoaders.checks().catch(ignore)
-      break
     case 'ports':
       void rightSidebarPanelLoaders.ports().catch(ignore)
       break
@@ -46,9 +41,6 @@ export function preloadRightSidebarPanel(
       break
     case 'workspaces':
       void rightSidebarPanelLoaders.workspaces().catch(ignore)
-      break
-    case 'pr-checks':
-      void rightSidebarPanelLoaders.prChecks().catch(ignore)
       break
     case 'bot-activity':
       void rightSidebarPanelLoaders.botActivity().catch(ignore)

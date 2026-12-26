@@ -1,4 +1,4 @@
-import type { PRActionOutput } from '../../../github/pr-watch/pr-action-output'
+import type { PRActionOutput } from '../../../github-compat'
 import { journalItemEchoFields, type JournalItemEcho } from '../projection/journal-item-echo'
 import type {
   AgentJournalItemBody,

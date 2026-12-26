@@ -1,3 +1,4 @@
+import { githubCompatApi } from '../../../runtime/github-compat'
 import type { AppStoreGet, AppStoreSet } from '../../types'
 import type { GitHubSlice } from '../github-slice-contract'
 import type { PRComment } from '../../../../../shared/github/comments/comment-types'
@@ -87,7 +88,7 @@ export const createCommentFetchActions = (
                 },
                 { timeoutMs: 30_000 }
               )
-            : window.api.gh.prComments({
+            : githubCompatApi.prComments({
                 repoPath,
                 repoId,
                 prNumber,
@@ -98,11 +99,11 @@ export const createCommentFetchActions = (
                 ...(options?.wakeWslDistro ? { wakeWslDistro: true } : {})
               })
         // If this read fails, the read it replaced still lands its answer, which is newer than the cache.
-        let comments = await reply.catch(async (err: unknown) => {
+        let comments = await reply!.catch(async (err: unknown) => {
           if (!inflightRequest?.reply) {
             throw err
           }
-          return inflightRequest.reply.catch(() => {
+          return inflightRequest.reply!.catch(() => {
             throw err
           })
         })

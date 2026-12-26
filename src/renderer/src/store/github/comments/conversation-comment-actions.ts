@@ -1,3 +1,4 @@
+import { githubCompatApi } from '../../../runtime/github-compat'
 import type { AppStoreGet, AppStoreSet } from '../../types'
 import type { GitHubSlice } from '../github-slice-contract'
 import type { GitHubCommentResult } from '../../../../../shared/github/comments/comment-types'
@@ -61,7 +62,7 @@ export const createConversationCommentActions = (
               },
               { timeoutMs: 30_000 }
             )
-          : await window.api.gh.addIssueComment({
+          : await githubCompatApi.addIssueComment({
               repoPath,
               repoId,
               number: prNumber,

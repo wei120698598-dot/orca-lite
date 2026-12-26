@@ -3,8 +3,6 @@ import { createLocalizedCatalog } from '@/i18n/localized-catalog'
 import type { SettingsSearchEntry } from '../search/settings-search'
 import { searchKeywords } from '../search/settings-search-keywords'
 
-export const PR_CREATION_DEFAULTS_SETTING_ID = 'source-control-pr-creation-defaults'
-
 export const getShowSourceControlAiActionsSearchEntry = createLocalizedCatalog(
   (): SettingsSearchEntry => ({
     title: translate(
@@ -57,38 +55,9 @@ export const getActionRecipesSearchEntry = createLocalizedCatalog((): SettingsSe
   ])
 }))
 
-export const getHostedReviewCreationDefaultsSearchEntry = createLocalizedCatalog(
-  (): SettingsSearchEntry => ({
-    targetSectionId: PR_CREATION_DEFAULTS_SETTING_ID,
-    title: translate(
-      'auto.components.settings.commit.message.ai.search.eefd33788c',
-      'PR creation defaults'
-    ),
-    description: translate(
-      'auto.components.settings.commit.message.ai.search.001ca3f2af',
-      'Defaults used when the Create PR composer opens.'
-    ),
-    keywords: searchKeywords([
-      [
-        'auto.components.settings.CommitMessageAiPane.2dafc7646e',
-        'Hosted-review creation defaults'
-      ],
-      ['auto.components.settings.CommitMessageAiPane.19e10a12bb', 'hosted review'],
-      ['auto.components.settings.commit.message.ai.search.110be48b81', 'pull request'],
-      ['auto.components.settings.CommitMessageAiPane.fdee745b87', 'merge request'],
-      ['auto.components.settings.commit.message.ai.search.b261c88609', 'pr'],
-      ['auto.components.settings.commit.message.ai.search.7e264b926b', 'draft'],
-      ['auto.components.settings.commit.message.ai.search.b7d50da4d8', 'template'],
-      ['auto.components.settings.commit.message.ai.search.8e9cc598d7', 'generate'],
-      ['auto.components.settings.commit.message.ai.search.181cdb0637', 'open']
-    ])
-  })
-)
-
 export const getCommitMessageAiPaneSearchEntries = createLocalizedCatalog(
   (): SettingsSearchEntry[] => [
     getShowSourceControlAiActionsSearchEntry(),
-    getActionRecipesSearchEntry(),
-    getHostedReviewCreationDefaultsSearchEntry()
+    getActionRecipesSearchEntry()
   ]
 )

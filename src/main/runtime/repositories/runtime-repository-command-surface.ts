@@ -1,7 +1,5 @@
 import type {
-  GitHubRepositoryQueryCommandName,
   HostedReviewCommandName,
-  RuntimeGitHubRepositoryQuerySurface,
   RuntimeHostedReviewSurface,
   RuntimeRepositoryHooksSurface,
   RuntimeRepositoryIssueCommandSurface
@@ -75,13 +73,12 @@ export type RuntimeRepositoryCommandSurface = {
   inspectRepoSetupScriptImports: RuntimeRepositoryHooksSurface['inspectRepoSetupScriptImports']
   readRepoIssueCommand: RuntimeRepositoryIssueCommandSurface['read']
   writeRepoIssueCommand: RuntimeRepositoryIssueCommandSurface['write']
-} & Pick<RuntimeHostedReviewSurface, HostedReviewCommandName> &
-  Pick<RuntimeGitHubRepositoryQuerySurface, GitHubRepositoryQueryCommandName>
+} & Pick<RuntimeHostedReviewSurface, HostedReviewCommandName>
 
 type RuntimeRepositoryCommandOwners = {
   repositories: RuntimeRepositoryCommands
   projectGroups: RuntimeProjectGroupController
-  reviews: Pick<RuntimeReviewCommands, 'hostedReviews' | 'gitHubRepositoryQueries'>
+  reviews: Pick<RuntimeReviewCommands, 'hostedReviews'>
   repositoryHooks: RuntimeRepositoryHooksSurface
   repositoryIssueCommand: RuntimeRepositoryIssueCommandSurface
 }
@@ -105,7 +102,6 @@ export function installRuntimeRepositoryCommandSurface(
   const settings = owners.repositories.settings
   const refs = owners.repositories.refQueries
   const reviews = owners.reviews.hostedReviews
-  const queries = owners.reviews.gitHubRepositoryQueries
   const forkBackfill = owners.repositories.forkBackfill
   const hooks = owners.repositoryHooks
   const issueCommand = owners.repositoryIssueCommand
@@ -201,19 +197,6 @@ export function installRuntimeRepositoryCommandSurface(
     getHostedReviewCreationEligibility: reviews.getHostedReviewCreationEligibility.bind(reviews),
     createHostedReview: reviews.createHostedReview.bind(reviews),
     createStackedHostedReview: reviews.createStackedHostedReview.bind(reviews),
-    listRepoWorkItems: queries.listRepoWorkItems.bind(queries),
-    listRepoWorkItemsBatch: queries.listRepoWorkItemsBatch.bind(queries),
-    listRepoIssues: queries.listRepoIssues.bind(queries),
-    getRepoWorkItem: queries.getRepoWorkItem.bind(queries),
-    getRepoWorkItemByOwnerRepo: queries.getRepoWorkItemByOwnerRepo.bind(queries),
-    getRepoWorkItemDetails: queries.getRepoWorkItemDetails.bind(queries),
-    countRepoWorkItems: queries.countRepoWorkItems.bind(queries),
-    getRepoIssueSource: queries.getRepoIssueSource.bind(queries),
-    listRepoLabels: queries.listRepoLabels.bind(queries),
-    listRepoAssignableUsers: queries.listRepoAssignableUsers.bind(queries),
-    getGitHubRateLimit: queries.getGitHubRateLimit.bind(queries),
-    listGitHubBindableAccounts: queries.listGitHubBindableAccounts.bind(queries),
-    validateGitHubAccountBinding: queries.validateGitHubAccountBinding.bind(queries),
     getRepoHooks: hooks.getRepoHooks.bind(hooks),
     checkRepoHooks: hooks.checkRepoHooks.bind(hooks),
     inspectRepoSetupScriptImports: hooks.inspectRepoSetupScriptImports.bind(hooks),

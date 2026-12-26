@@ -1,3 +1,4 @@
+import { githubCompatApi } from '../../../runtime/github-compat'
 import { useMemo } from 'react'
 import { getTaskSourceCacheScope } from '../../../../../shared/work-items/task-source-context'
 import { getGitHubRuntimeRepoId } from '@/lib/work-items/github/github-source-runtime-context'
@@ -86,7 +87,7 @@ export function useRepoLabels(
         params: { repo: repoSelector, includeColors: true },
         timeoutMs: 15_000,
         local: (exact) =>
-          window.api.gh.listLabels({
+          githubCompatApi.listLabels({
             repoPath: repoPath ?? '',
             repoId: repoId ?? undefined,
             ...(bound?.sourceContext ? { sourceContext: bound.sourceContext } : {}),
@@ -153,7 +154,7 @@ export function useRepoAssignees(
         params: { repo: repoSelector },
         timeoutMs: 15_000,
         local: (exact) =>
-          window.api.gh.listAssignableUsers({
+          githubCompatApi.listAssignableUsers({
             repoPath: repoPath ?? '',
             repoId: repoId ?? undefined,
             ...(bound?.sourceContext ? { sourceContext: bound.sourceContext } : {}),

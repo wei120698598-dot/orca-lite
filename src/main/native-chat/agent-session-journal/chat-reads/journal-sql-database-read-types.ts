@@ -1,4 +1,4 @@
-import type { PRWatchRead, PRWatchReadValues } from '../../../github/pr-watch/pr-watch-storage'
+import type { PRWatchRead, PRWatchReadValues } from '../../../github-compat'
 import type {
   RewindCheckpointRead,
   RewindCheckpointReadResult

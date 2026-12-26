@@ -7,7 +7,6 @@ import { useSourceControlEntryMutations } from '../commit/use-entry-mutations'
 import { useSourceControlNoteOpening } from '../notes/use-note-opening'
 import { useSourceControlActionDispatch } from '../review/use-action-dispatch'
 import { useSourceControlActionModel } from '../review/use-action-model'
-import { useSourceControlCreatePrIntentFlows } from '../review/use-create-pr-intent-flows'
 import { useSourceControlReviewFlows } from '../review/use-review-flows'
 import { useSourceControlUpstreamStatusFetch } from '../sync/use-upstream-status-fetch'
 import { useRebaseAutoStashProbe } from '../sync/use-rebase-auto-stash-probe'
@@ -63,11 +62,6 @@ export function useSourceControlPanelModel() {
   const foundation = useSourceControlPanelFoundation()
   const commitFlows = useSourceControlCommitFlows(foundation)
   const reviewFlows = useSourceControlReviewFlows(foundation)
-  const createPrIntentFlows = useSourceControlCreatePrIntentFlows(
-    foundation,
-    commitFlows,
-    reviewFlows
-  )
   const {
     activeRepoTarget,
     activeWorktree,
@@ -143,7 +137,7 @@ export function useSourceControlPanelModel() {
     runCompoundCommitAction,
     runRemoteAction
   } = commitFlows
-  const { handleCreatePullRequest, prGenerating } = reviewFlows
+  const { prGenerating } = reviewFlows
 
   const rebaseModel = resolveSourceControlRebaseModel({
     summary: branchSummary,
@@ -206,20 +200,16 @@ export function useSourceControlPanelModel() {
     })
   }, [activeWorktree, activeWorktreeId, openModal, suppressedGitHubPRState])
   const actionDispatch = useSourceControlActionDispatch({
-    createPrHeaderAction: actionModel.createPrHeaderAction,
     handleAbortMerge,
     handleAbortRebase,
     handleCommit,
     handleContinueRebase,
-    handleCreatePullRequest,
     handleStageAllPrimary,
-    hostedReviewCreation: actionModel.createReviewEligibility,
     isCreatePrIntentInFlight,
     isCreatingPr,
     primaryAction: actionModel.primaryAction,
     prGenerating,
     runCompoundCommitAction,
-    runCreatePrIntent: createPrIntentFlows.runCreatePrIntent,
     runRemoteAction
   })
   useRebaseAutoStashProbe({
@@ -284,7 +274,6 @@ export function useSourceControlPanelModel() {
     ...foundation,
     ...commitFlows,
     ...reviewFlows,
-    ...createPrIntentFlows,
     ...actionModel,
     baseRebaseState: rebaseModel.baseRebaseState,
     divergedTwinsNextStep,

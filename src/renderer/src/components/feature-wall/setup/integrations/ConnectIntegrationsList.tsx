@@ -7,10 +7,6 @@ import {
 } from '@/components/integrations/source-control/token-source-control-integration-cards'
 import { BitbucketIntegrationCard } from '@/components/integrations/source-control/bitbucket-integration-card'
 import {
-  GitHubIntegrationCard,
-  GitLabIntegrationCard
-} from '@/components/integrations/source-control/cli-source-control-integration-cards'
-import {
   usePickedPreflightCardStatuses,
   type PreflightCardStatuses
 } from '@/components/integrations/source-control/source-control-preflight-card-status'
@@ -71,26 +67,16 @@ function statusForHostScope(
   const s = pickedPreflight?.statuses
   const ready =
     pickedPreflight !== undefined && !pickedPreflight.unavailable && s?.ghStatus !== 'checking'
-  const gh = pickedPreflight
-    ? ready && s?.ghStatus === 'connected'
-    : defaultStatus.taskSourceNames.includes('GitHub')
-  const glab = pickedPreflight
-    ? ready && s?.glabStatus === 'connected'
-    : defaultStatus.taskSourceNames.includes('GitLab')
   const reviewProviderName = pickedPreflight
     ? !ready || !s
       ? null
-      : gh
-        ? 'GitHub'
-        : glab
-          ? 'GitLab'
-          : s.bitbucketStatus === 'connected'
-            ? 'Bitbucket'
-            : s.azureDevOpsStatus === 'configured'
-              ? 'Azure DevOps'
-              : s.giteaStatus === 'configured'
-                ? 'Gitea'
-                : null
+      : s.bitbucketStatus === 'connected'
+        ? 'Bitbucket'
+        : s.azureDevOpsStatus === 'configured'
+          ? 'Azure DevOps'
+          : s.giteaStatus === 'configured'
+            ? 'Gitea'
+            : null
     : defaultStatus.reviewProviderName
   const linearConnected = pickedIsDefault
     ? defaultStatus.taskSourceNames.includes('Linear')
@@ -105,13 +91,11 @@ function statusForHostScope(
   return {
     reviewConnected: pickedPreflight ? reviewProviderName !== null : defaultStatus.reviewConnected,
     reviewProviderName,
-    codeHostTaskProviderName: gh ? 'GitHub' : glab ? 'GitLab' : null,
+    codeHostTaskProviderName: null,
     trackerProviderName,
     taskSourceNames: [
       ...(linearConnected ? (['Linear'] as const) : []),
-      ...(jiraConnected ? (['Jira'] as const) : []),
-      ...(gh ? (['GitHub'] as const) : []),
-      ...(glab ? (['GitLab'] as const) : [])
+      ...(jiraConnected ? (['Jira'] as const) : [])
     ],
     trackerChecking
   }
@@ -262,8 +246,6 @@ export function ConnectIntegrationsList({
           canToggle={reviewCanToggle}
         >
           <IntegrationCardGroup>
-            <GitHubIntegrationCard {...reviewCardProps} />
-            <GitLabIntegrationCard {...reviewCardProps} />
             <BitbucketIntegrationCard {...reviewCardProps} />
             <AzureDevOpsIntegrationCard {...reviewCardProps} />
             <GiteaIntegrationCard {...reviewCardProps} />
@@ -321,16 +303,6 @@ export function ConnectIntegrationsList({
               hostScope={cardHostScope}
               pickedConnection={pickedIsDefault ? undefined : pickedJira}
             />
-          </IntegrationCardGroup>
-          <p className="px-1 pt-0.5 text-[12px] leading-snug text-muted-foreground">
-            {t(
-              'auto.components.feature.wall.ConnectIntegrationsList.code_host_tasks_caption',
-              "Your code host's issues also work as tasks."
-            )}
-          </p>
-          <IntegrationCardGroup>
-            <GitHubIntegrationCard {...reviewCardProps} />
-            <GitLabIntegrationCard {...reviewCardProps} />
           </IntegrationCardGroup>
         </IntegrationStep>
       </div>

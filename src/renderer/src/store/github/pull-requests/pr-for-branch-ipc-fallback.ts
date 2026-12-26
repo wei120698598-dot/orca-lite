@@ -1,3 +1,4 @@
+import { githubCompatApi } from '../../../runtime/github-compat'
 import type {
   GitHubPRRefreshCandidate,
   GitHubPRRefreshReason
@@ -8,9 +9,9 @@ export function lookupPRForBranchOverIpc(
   candidate: GitHubPRRefreshCandidate,
   reason: GitHubPRRefreshReason,
   options: { userRefresh?: boolean; repoOwnerExecutionHostId?: string } = {}
-): ReturnType<Window['api']['gh']['prForBranch']> {
+): Promise<unknown> {
   const fallbackPRNumber = candidate.fallbackPRNumber ?? null
-  return window.api.gh.prForBranch({
+  return githubCompatApi.prForBranch({
     repoPath: candidate.repoPath,
     repoId: candidate.repoId || undefined,
     branch: candidate.branch,

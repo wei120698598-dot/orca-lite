@@ -1,3 +1,5 @@
+/* oxlint-disable eslint/max-lines */
+import { githubCompatApi } from '../../../runtime/github-compat'
 import {
   assertPrefetchHost,
   assertPrefetchWanted,
@@ -115,7 +117,7 @@ export async function lookupGitHubWorkItemForSource(
             ...(args.checkContract ? contract?.rpcOptions : contract?.sourceRpcOptions)
           }
         )
-      : await window.api.gh.workItem({
+      : await githubCompatApi.workItem({
           repoPath: args.repoPath,
           repoId: args.repoId,
           number: args.number,
@@ -186,7 +188,7 @@ export async function lookupGitHubWorkItemByOwnerRepoForSource(
             }
           }
         )
-      : window.api.gh.workItemByOwnerRepo({
+      : githubCompatApi.workItemByOwnerRepo({
           repoPath: args.repoPath,
           repoId: args.repoId,
           sourceContext: args.sourceContext,
@@ -274,7 +276,7 @@ export async function lookupGitHubWorkItemDetailsForSource(
         }
       },
       local: (exact) =>
-        window.api.gh.workItemDetails({
+        githubCompatApi.workItemDetails({
           repoPath: args.repoPath,
           repoId: args.repoId,
           sourceContext,
@@ -313,4 +315,5 @@ export async function lookupGitHubWorkItemDetailsForSource(
   return args.canonical && result?.item.assignees !== undefined
     ? { ...result, assignees: result.item.assignees.map((user) => user.login) }
     : result
+  // oxlint-disable-next-line typescript/no-explicit-any
 }

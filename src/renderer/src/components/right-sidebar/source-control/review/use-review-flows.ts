@@ -1,7 +1,6 @@
 import type { SourceControlPanelFoundation } from '../panel/use-panel-foundation'
 import { useSourceControlCreateReviewComposer } from './use-create-review-composer'
 import { useSourceControlHostedReviewCreated } from './use-hosted-review-created'
-import { useSourceControlHostedReviewCreation } from './use-hosted-review-creation'
 import { useSourceControlHostedReviewEligibility } from './use-hosted-review-eligibility'
 import { useSourceControlPullRequestGeneration } from './use-pull-request-generation'
 
@@ -17,8 +16,6 @@ export function useSourceControlReviewFlows(foundation: SourceControlPanelFounda
     activeWorktree,
     allocatePullRequestGenerationRequestId,
     branchName,
-    createHostedReview,
-    createStackedHostedReview,
     effectiveBaseRef,
     fallbackGitHubPRNumber,
     fetchHostedReviewForBranch,
@@ -26,7 +23,6 @@ export function useSourceControlReviewFlows(foundation: SourceControlPanelFounda
     getHostedReviewCreationEligibility,
     hasUncommittedEntries,
     hostedReview,
-    hostedReviewCreateCopy,
     hostedReviewCreateProvider,
     hostedReviewCreation,
     hostedReviewCreationProviderHintRef,
@@ -120,7 +116,7 @@ export function useSourceControlReviewFlows(foundation: SourceControlPanelFounda
     updatePullRequestGenerationRecord,
     worktreePath
   })
-  const { prBase, prBody, prDraft, prGenerating, prTitle } = createReviewComposer
+  const { prGenerating } = createReviewComposer
 
   useSourceControlHostedReviewEligibility({
     activeRepoConnectionId,
@@ -152,38 +148,11 @@ export function useSourceControlReviewFlows(foundation: SourceControlPanelFounda
     setHostedReviewCreationState,
     worktreePath
   })
-  const hostedReviewCreationAction = useSourceControlHostedReviewCreation({
-    activePullRequestGenerationKey: pullRequestGeneration.activePullRequestGenerationKey,
-    activeRepo,
-    activeWorktreeId,
-    branchName,
-    createHostedReview,
-    createStackedHostedReview,
-    handleGeneratePullRequestFields: createReviewComposer.handleGeneratePullRequestFields,
-    handlePullRequestCreated: hostedReviewCreated.handlePullRequestCreated,
-    hostedReviewCreateCopy,
-    hostedReviewCreateProvider,
-    hostedReviewCreation,
-    operationStore,
-    prAiGenerationEnabled: createReviewComposer.prAiGenerationEnabled,
-    prBase,
-    prImageUploadPendingRef: createReviewComposer.prImageUploadPendingRef,
-    prBody,
-    prDraft,
-    prFieldRevisions: createReviewComposer.prFieldRevisions,
-    prFieldsAreSeedPlaceholders: createReviewComposer.prFieldsAreSeedPlaceholders,
-    prGenerating,
-    prTitle,
-    pullRequestFieldsInitialized: createReviewComposer.pullRequestFieldsInitialized,
-    remoteStatus,
-    worktreePath
-  })
 
   return {
     ...hostedReviewCreated,
     ...pullRequestGeneration,
-    ...createReviewComposer,
-    ...hostedReviewCreationAction
+    ...createReviewComposer
   }
 }
 

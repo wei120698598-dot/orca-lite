@@ -1,3 +1,4 @@
+import { githubCompatApi } from '../../../runtime/github-compat'
 import { isWebClientLocation } from '@/app-shell/platform/web-client-location'
 import type { AppStoreGet, AppStoreSet } from '../../types'
 import type { GitHubSlice } from '../github-slice-contract'
@@ -115,9 +116,10 @@ export const createRefreshRoutingActions = (
         localCandidates.push(candidate)
       }
     }
-    const reportVisible = window.api.gh.reportVisiblePRRefreshCandidates
+    const reportVisible = githubCompatApi.reportVisiblePRRefreshCandidates
     if (reportVisible) {
-      await reportVisible({ candidates: localCandidates, generation }).catch((err) => {
+      // oxlint-disable-next-line typescript/no-explicit-any
+      await reportVisible({ candidates: localCandidates, generation }).catch((err: any) => {
         console.warn('Failed to report visible PR refresh candidates:', err)
       })
     }

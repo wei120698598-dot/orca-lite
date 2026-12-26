@@ -1,3 +1,4 @@
+import { githubCompatApi } from '../../../runtime/github-compat'
 // Shared seeded data and probes for the BotItemLinkChips fixtures: invented repos, people and PRs only.
 import { fixtureCos } from '../../../component-fixtures/fixture-bot-panel'
 import type { BotItemLinkView } from '../../../../../shared/bots/items/bot-items'
@@ -155,7 +156,7 @@ export function signedIn(answer: 'item' | 'fail' | 'failOnce' = 'item'): () => v
     if (key) {
       rememberRepoSlug(key, githubRepoIdentityKey({ owner: 'acme', repo: 'app' }))
     }
-    window.api.gh.workItemByOwnerRepo = async ({ number }) => {
+    githubCompatApi.workItemByOwnerRepo = async ({ number }: { number: number }) => {
       if (number === FAILING) {
         lookups.count += 1
         const answers = lookups.hold

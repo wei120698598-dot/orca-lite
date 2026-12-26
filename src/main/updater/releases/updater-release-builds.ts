@@ -16,7 +16,7 @@ import {
 import { isValidVersion } from './updater-fallback'
 import { rejectReleaseApiToken, resolveReleaseApiToken } from './updater-release-api-token'
 import { UpdaterCodedError } from '../lifecycle/updater-coded-error'
-import { rateLimitResetAtMs } from '../../github/api/github-rate-limit-reset'
+import { rateLimitResetAtMs } from '../../github-compat'
 
 const FETCH_TIMEOUT_MS = 8000
 const MAX_LISTED_BUILDS = 100

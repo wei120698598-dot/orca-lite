@@ -1,3 +1,4 @@
+import { githubCompatApi } from '../../../runtime/github-compat'
 import type { AppStoreGet, AppStoreSet } from '../../types'
 import type { GitHubSlice } from '../github-slice-contract'
 import type {
@@ -69,12 +70,12 @@ export function createProjectFieldActions(
               { ...args, value },
               { timeoutMs: 30_000 }
             )
-          : await window.api.gh.updateProjectItemField({ ...args, value, wakeWslDistro: true })
+          : await githubCompatApi.updateProjectItemField({ ...args, value, wakeWslDistro: true })
         : target.kind === 'environment'
           ? await callRuntimeRpc(target, 'github.project.clearItemField', args, {
               timeoutMs: 30_000
             })
-          : await window.api.gh.clearProjectItemField({ ...args, wakeWslDistro: true })
+          : await githubCompatApi.clearProjectItemField({ ...args, wakeWslDistro: true })
     } catch (error) {
       result = {
         ok: false,

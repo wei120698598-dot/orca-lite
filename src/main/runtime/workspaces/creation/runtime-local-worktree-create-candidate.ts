@@ -1,7 +1,7 @@
 import type { Repo } from '../../../../shared/repository/repo-types'
 import { withStoredBranchPrefixCase } from '../../../workspaces/creation/stored-branch-prefix'
 import { WorktreeCreateCollisionError } from '../../../../shared/new-workspace/worktree-create-collision'
-import { getLocalGitHubPrForBranch } from '../../../github/client/lookup/local-worktree-branch-pr'
+import { getLocalGitHubPrForBranch } from '../../../github-compat'
 import {
   computeWorktreePath,
   ensurePathWithinWorkspace,

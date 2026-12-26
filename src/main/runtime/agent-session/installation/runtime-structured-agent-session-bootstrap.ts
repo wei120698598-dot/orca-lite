@@ -30,7 +30,6 @@ import { structuredAgentSettingGates } from '../launch/structured-agent-setting-
 import { structuredChatWorkspaceTrustDecision } from '../../../agent-launch/trust/agent-workspace-trust-spawn'
 import { claudeCliFlagSupport } from '../../../claude/cli-capabilities/claude-cli-flag-support'
 import { nativeChatIdleStopMs } from '../../../../shared/native-chat/settings/native-chat-idle-stop'
-import type { prWatchWorkspaceSources } from '../lifecycle/pr-watch-workspace-sources'
 import { workerDockFailureSink } from '../../orchestration/dock/worker-dock-provider-failures'
 import { botStructuredSessionWiring } from '../../../bots/chats/bot-structured-session-wiring'
 import { workerDockSourceOfSession } from '../../orchestration/dock/worker-dock-source'
@@ -53,14 +52,15 @@ type FirstWorkRenameStore = Parameters<typeof firstWorkRenameDeps>[0]
 type FirstWorkRenameRuntime = Parameters<typeof firstWorkRenameDeps>[1]
 type NamingStore = ReturnType<Parameters<typeof structuredChatNamingDeps>[0]>
 type NamingRuntime = Parameters<typeof structuredChatNamingDeps>[1]
-type PrWatchSourcesRuntime = Parameters<typeof prWatchWorkspaceSources>[0]
 
 export type RuntimeStructuredAgentSessionHostBootstrapContext = {
   legacySessionTabIds: StructuredHostDeps['legacySessionTabIds']
   teammateHomeBots: StructuredHostDeps['teammateHomeBots']
   claimKeyId: StructuredHostDeps['claimKeyId']
   requireStore: () => RuntimeStore & FirstWorkRenameStore & NamingStore
-  resolveRuntimeFileTarget: PrWatchSourcesRuntime['resolveRuntimeFileTarget']
+  resolveRuntimeFileTarget: (
+    selector: string
+  ) => Promise<{ worktree: { path: string }; executionHostId: string }>
   getCommitMessageAgentEnvironmentResolvers: NamingRuntime['getAgentEnvResolvers']
   getOrchestrationDbIfAvailable: () => OrchestrationDb | null
   getExistingOrchestrationDb: () => OrchestrationDb | null
@@ -131,7 +131,10 @@ export async function ensureRuntimeStructuredAgentSessionHost(
               target.executionHostId === LOCAL_EXECUTION_HOST_ID
                 ? wslMovedChatFolder(context.requireStore(), workspaceId)
                 : null
-            return { path: moved ?? target.worktree.path, executionHostId: target.executionHostId }
+            return {
+              path: moved ?? target.worktree.path,
+              executionHostId: target.executionHostId as never
+            }
           },
           getAgentEnvResolvers: () => context.getCommitMessageAgentEnvironmentResolvers(),
           resolveNamingEnvironment: (agent) =>

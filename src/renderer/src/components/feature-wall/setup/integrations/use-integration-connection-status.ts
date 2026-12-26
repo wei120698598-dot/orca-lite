@@ -30,7 +30,7 @@ export function deriveIntegrationStepStates(input: {
 export function deriveIntegrationFlowState(input: {
   reviewConnected: boolean
   trackerProviderName: 'Linear' | 'Jira' | null
-  codeHostTaskProviderName: 'GitHub' | 'GitLab' | null
+  codeHostTaskProviderName: null
   trackerChecking: boolean
 }): {
   review: IntegrationStepState
@@ -93,15 +93,15 @@ type ProviderStatusFacts = {
 
 export type IntegrationConnectionStatus = {
   reviewConnected: boolean
-  reviewProviderName: 'GitHub' | 'GitLab' | 'Bitbucket' | 'Azure DevOps' | 'Gitea' | null
+  reviewProviderName: 'Bitbucket' | 'Azure DevOps' | 'Gitea' | null
   // GitHub/GitLab issues can double as tasks; token/env review providers do not.
-  codeHostTaskProviderName: 'GitHub' | 'GitLab' | null
+  codeHostTaskProviderName: null
   // Any usable task source, including code-host issues, satisfies this legacy-named field.
   trackerConnected: boolean
   // Dedicated trackers only; code hosts use reviewProviderName.
   trackerProviderName: 'Linear' | 'Jira' | null
   // Include all usable sources, trackers first, for complete connection summaries.
-  taskSourceNames: ('Linear' | 'Jira' | 'GitHub' | 'GitLab')[]
+  taskSourceNames: ('Linear' | 'Jira')[]
   // True while the code-host check is unresolved, stale or loading.
   reviewChecking: boolean
   trackerChecking: boolean
@@ -140,14 +140,6 @@ export function deriveIntegrationConnectionStatus(
   const reviewChecking =
     facts.preflightStatusLoading || !facts.preflightStatusChecked || !preflightCurrent
   const reviewReadyForConnection = !reviewChecking && facts.preflightStatusError === null
-  const githubConnected =
-    reviewReadyForConnection &&
-    facts.preflightStatus?.gh?.installed === true &&
-    facts.preflightStatus.gh.authenticated === true
-  const gitlabConnected =
-    reviewReadyForConnection &&
-    facts.preflightStatus?.glab?.installed === true &&
-    facts.preflightStatus.glab.authenticated === true
   const bitbucketConnected =
     reviewReadyForConnection && isBitbucketReviewConnected(facts.preflightStatus?.bitbucket)
   const azureDevOpsConnected =
@@ -163,36 +155,25 @@ export function deriveIntegrationConnectionStatus(
     !linearChecking && linearStatusCurrent && facts.linearStatus.connected === true
   const jiraConnected = !jiraChecking && jiraStatusCurrent && facts.jiraStatus.connected === true
 
-  const reviewProviderName = githubConnected
-    ? 'GitHub'
-    : gitlabConnected
-      ? 'GitLab'
-      : bitbucketConnected
-        ? 'Bitbucket'
-        : azureDevOpsConnected
-          ? 'Azure DevOps'
-          : giteaConnected
-            ? 'Gitea'
-            : null
-  const codeHostTaskProviderName = githubConnected ? 'GitHub' : gitlabConnected ? 'GitLab' : null
+  const reviewProviderName = bitbucketConnected
+    ? 'Bitbucket'
+    : azureDevOpsConnected
+      ? 'Azure DevOps'
+      : giteaConnected
+        ? 'Gitea'
+        : null
+  const codeHostTaskProviderName = null
   const trackerProviderName = linearConnected ? 'Linear' : jiraConnected ? 'Jira' : null
   const taskSourceNames: IntegrationConnectionStatus['taskSourceNames'] = [
     ...(linearConnected ? (['Linear'] as const) : []),
-    ...(jiraConnected ? (['Jira'] as const) : []),
-    ...(githubConnected ? (['GitHub'] as const) : []),
-    ...(gitlabConnected ? (['GitLab'] as const) : [])
+    ...(jiraConnected ? (['Jira'] as const) : [])
   ]
   const hasUsableTaskSource = taskSourceNames.length > 0
   // Parent readiness needs one task source; the code-host acknowledgement waits for trackers to choose accurate copy.
   const trackerChecking = trackerProviderName === null && (linearChecking || jiraChecking)
 
   return {
-    reviewConnected:
-      githubConnected ||
-      gitlabConnected ||
-      bitbucketConnected ||
-      azureDevOpsConnected ||
-      giteaConnected,
+    reviewConnected: bitbucketConnected || azureDevOpsConnected || giteaConnected,
     reviewProviderName,
     codeHostTaskProviderName,
     trackerConnected: hasUsableTaskSource,

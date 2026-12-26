@@ -11,11 +11,9 @@ import { RightSidebarPanelLoadingState } from './RightSidebarPanelLoadingState'
 const LinkedFolderList = lazy(() => import('./file-explorer/panel/LinkedFolderList'))
 const FolderWorkspaceSourceControl = lazy(rightSidebarPanelLoaders.folderSourceControl)
 const SourceControl = lazy(rightSidebarPanelLoaders.sourceControl)
-const ChecksPanel = lazy(rightSidebarPanelLoaders.checks)
 const PortsPanel = lazy(rightSidebarPanelLoaders.ports)
 const AiVaultSidebarPanel = lazy(rightSidebarPanelLoaders.vault)
 const FolderWorkspaceWorktreesPanel = lazy(rightSidebarPanelLoaders.workspaces)
-const FolderWorkspacePrChecksPanel = lazy(rightSidebarPanelLoaders.prChecks)
 const BotActivityPanel = lazy(rightSidebarPanelLoaders.botActivity)
 const BotConnectorsPanel = lazy(rightSidebarPanelLoaders.botConnectors)
 const BotChatsPanel = lazy(rightSidebarPanelLoaders.botChats)
@@ -106,7 +104,6 @@ export function RightSidebarPanelContent({
         ) : (
           <SourceControl.WithFallback {...loading} />
         ))}
-      {effectiveTab === 'checks' && <ChecksPanel.WithFallback {...loading} />}
       {/* SSH forwarding needs raw ports.detect data absent from the workspace-scoped status popover. */}
       {effectiveTab === 'ports' && (
         <PortsPanel.WithFallback
@@ -122,12 +119,6 @@ export function RightSidebarPanelContent({
         />
       )}
       {effectiveTab === 'workspaces' && <FolderWorkspaceWorktreesPanel.WithFallback {...loading} />}
-      {effectiveTab === 'pr-checks' && (
-        <FolderWorkspacePrChecksPanel.WithFallback
-          {...loading}
-          isVisible={rightSidebarOpen && effectiveTab === 'pr-checks'}
-        />
-      )}
       {effectiveTab === 'bot-activity' && <BotActivityPanel.WithFallback {...loading} />}
       {effectiveTab === 'bot-connectors' && <BotConnectorsPanel.WithFallback {...loading} />}
       {effectiveTab === 'bot-chats' && <BotChatsPanel.WithFallback {...loading} />}

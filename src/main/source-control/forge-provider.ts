@@ -92,9 +92,7 @@ const bitbucketForgeProvider = {
       ...hostedReviewExecutionArgs(input)
     )
     return pr ? mapBitbucketReview(pr) : null
-  },
-  createReview: async (...args) =>
-    (await import('../bitbucket/pull-request-creation')).createBitbucketPullRequest(...args)
+  }
 } satisfies ForgeProvider
 
 const azureDevOpsForgeProvider = {
@@ -127,9 +125,7 @@ const azureDevOpsForgeProvider = {
       ...hostedReviewExecutionArgs(input)
     )
     return pr ? mapAzureDevOpsReview(pr) : null
-  },
-  createReview: async (...args) =>
-    (await import('../azure-devops/pull-request-creation')).createAzureDevOpsPullRequest(...args)
+  }
 } satisfies ForgeProvider
 
 const giteaForgeProvider = {
@@ -163,9 +159,7 @@ const giteaForgeProvider = {
       ...hostedReviewExecutionArgs(input)
     )
     return pr ? mapGiteaReview(pr) : null
-  },
-  createReview: async (...args) =>
-    (await import('../gitea/pull-request-creation')).createGiteaPullRequest(...args)
+  }
 } satisfies ForgeProvider
 
 // Preserve precedence when multiple providers can interpret a remote.

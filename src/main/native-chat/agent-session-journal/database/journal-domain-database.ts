@@ -1,4 +1,4 @@
-import { ensurePRWatchTables } from '../../../github/pr-watch/pr-watch-tables'
+import { ensurePRWatchTables } from '../../../github-compat'
 import { existsSync, linkSync, mkdirSync, mkdtempSync, readdirSync, rmSync } from 'node:fs'
 import { join } from 'node:path'
 import Database from '../../../sqlite/sync-database'

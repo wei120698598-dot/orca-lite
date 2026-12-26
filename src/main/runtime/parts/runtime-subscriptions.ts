@@ -1,9 +1,6 @@
 import { announceAgentCliUpdatesFinished } from '../../agent-cli-update/agent-cli-update-events'
 import { configureRuntimeAiVaultSessionSources } from '../../ai-vault/discovery/ai-vault-session-sources-registry'
 import { announceCodexHistorySizeChanges } from '../../codex/history/disk-usage/codex-history-size-events'
-import { installGitHubProjectAccounts } from '../../github/accounts/github-project-account'
-import { setPRConflictSummaryRemoteFetches } from '../../github/pull-requests/conflicts/conflict-summary'
-import { syncPRAutoRefreshCadence } from '../../github/pull-requests/refresh/pr-auto-refresh-cadence-sync'
 import { registerDetectedWorktreeScanInvalidation } from '../../workspaces/catalog/register-detected-worktree-scan-invalidation'
 import { configureHostReadableTranscriptPathSources } from '../../native-chat/transcript-discovery/host-readable-transcript-path'
 import { onWorktreeCatalogHeadsPatched } from '../../workspaces/catalog/repo-worktree-catalog-owner'
@@ -41,17 +38,8 @@ export function startRuntimeSubscriptions(parts: RuntimeParts): void {
 }
 
 /** Process-wide readers that serve whichever runtime was built last. */
-function connectHost({
-  host,
-  catalog,
-  commands,
-  tabs,
-  agents,
-  screens,
-  workspaces
-}: RuntimeParts): void {
+function connectHost({ host, commands, tabs, agents, screens }: RuntimeParts): void {
   const { store, getAdditionalAiVaultCodexHomePaths, subscribeAgentStatusRowChanges } = host.inputs
-  installGitHubProjectAccounts(store, () => catalog.resolvedWorktrees.peek()?.worktrees ?? [])
   host.machineName.start()
   // Host start: drop what a crashed run's staged saves left in the staging folder.
   commands.files.stagedSaves.sweepOrphans()
@@ -71,7 +59,6 @@ function connectHost({
   // Apply renderer changes to live emulators too: cursor query parity and per-PTY OSC color reset.
   installRuntimeTerminalViewAttributes(() => screens.headlessTerminals.values())
   // Conflict previews and create refreshes must queue through one fetch owner.
-  setPRConflictSummaryRemoteFetches(workspaces.remoteFetches)
 }
 
 /** Turns changes to the store, the worktree catalog and the bots into notices for clients. */
@@ -103,5 +90,4 @@ function publishHostChanges({ host, catalog, events, commands, bots }: RuntimePa
     hosts.followBotPermissionDefault(service, onSettingsChanged)
   })
   watchPairedServerAskListening(service, onSettingsChanged)
-  syncPRAutoRefreshCadence(store)
 }

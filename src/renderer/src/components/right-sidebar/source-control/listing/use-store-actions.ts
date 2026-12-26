@@ -78,16 +78,6 @@ export function useSourceControlStoreActions() {
 
   return useMemo(() => {
     const options = { placementWorkspaceId, executionHostId, runtimeEnvironmentId }
-    const createHostedReview: AppState['createHostedReview'] = (path, input) =>
-      useAppStore.getState().createHostedReview(path, {
-        ...input,
-        ...(executionHostId ? { repoOwnerExecutionHostId: executionHostId } : {})
-      })
-    const createStackedHostedReview: AppState['createStackedHostedReview'] = (path, input) =>
-      useAppStore.getState().createStackedHostedReview(path, {
-        ...input,
-        ...(executionHostId ? { repoOwnerExecutionHostId: executionHostId } : {})
-      })
     const fetchHostedReviewForBranch: AppState['fetchHostedReviewForBranch'] = (
       path,
       branch,
@@ -155,8 +145,6 @@ export function useSourceControlStoreActions() {
       allocateCommitMessageGenerationRequestId: commands.allocateCommitMessageGenerationRequestId,
       allocatePullRequestGenerationRequestId: commands.allocatePullRequestGenerationRequestId,
       beginGitBranchCompareRequest: commands.beginGitBranchCompareRequest,
-      createHostedReview,
-      createStackedHostedReview,
       deleteDiffComment: commands.deleteDiffComment,
       deleteDiffCommentsByIds: commands.deleteDiffCommentsByIds,
       enqueueGitHubPRRefresh: commands.enqueueGitHubPRRefresh,

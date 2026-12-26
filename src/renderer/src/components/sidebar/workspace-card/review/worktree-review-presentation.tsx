@@ -45,9 +45,6 @@ export function getReviewStatusLabel(
 }
 
 export function getProviderName(review: WorktreeCardPrDisplay): string {
-  if (review.provider === 'gitlab') {
-    return 'GitLab'
-  }
   if (review.provider === 'bitbucket') {
     return 'Bitbucket'
   }
@@ -57,5 +54,5 @@ export function getProviderName(review: WorktreeCardPrDisplay): string {
   if (review.provider === 'gitea') {
     return 'Gitea'
   }
-  return 'GitHub'
+  return ''
 }

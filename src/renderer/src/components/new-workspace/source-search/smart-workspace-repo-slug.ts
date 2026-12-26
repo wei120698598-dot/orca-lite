@@ -1,10 +1,11 @@
+import { githubCompatApi } from '../../../runtime/github-compat'
 import type { RepoSlug } from '../../../../../shared/github/repositories/links'
 import { callRuntimeRpc } from '@/runtime/rpc/calls/runtime-rpc-call'
 import {
   getGitHubRuntimeRepoId,
   getGitHubSourceRuntimeTarget
 } from '@/lib/work-items/github/github-source-runtime-context'
-import { resolveRepositoryUpstreamLive } from '@/runtime/repository-github/repository-icon-github'
+import { resolveRepositoryUpstreamLive } from '../../../runtime/github-compat'
 import {
   githubRepoIdentityKey,
   repoUpstreamIdentityKey
@@ -67,7 +68,7 @@ export async function getRepoSlugCached(
             { repo: getGitHubRuntimeRepoId(sourceContext, repo.id) },
             { timeoutMs: 30_000 }
           )
-        : await window.api.gh.repoSlug({
+        : await githubCompatApi.repoSlug({
             repoPath: repo.path,
             repoId: repo.id,
             ...(wake ? { wakeWslDistro: true } : {})

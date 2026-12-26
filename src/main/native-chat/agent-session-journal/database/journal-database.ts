@@ -9,7 +9,7 @@ import {
   JOURNAL_DB_OLDEST_RELEASED_VERSION,
   JOURNAL_DB_SCHEMA_VERSION
 } from './journal-database-schema'
-import { ensurePRWatchTables } from '../../../github/pr-watch/pr-watch-tables'
+import { ensurePRWatchTables } from '../../../github-compat'
 import { JournalUnreleasedSchemaError } from '../replay/journal-open-failure'
 import { JOURNAL_BUSY_TIMEOUT_MS } from './journal-database-saved-chats'
 import { ensureQueuedMessagesTable } from '../queued-messages/queued-message-schema'

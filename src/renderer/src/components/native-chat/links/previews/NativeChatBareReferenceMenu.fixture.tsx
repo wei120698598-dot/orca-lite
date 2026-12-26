@@ -1,3 +1,4 @@
+import { githubCompatApi } from '../../../../runtime/github-compat'
 import { defineFixture } from '../../../../component-fixtures/component-fixture'
 import { FIXTURE_REPO, seedWorkspaces } from '@/components/sidebar/worktree-card-slot-fixture-seeds'
 import { Toaster } from '@/components/ui/sonner'
@@ -57,7 +58,7 @@ const fixture = (number: number, isFork = false) =>
           }
         })
       }
-      window.api.gh.workItemByOwnerRepo = async (args) => {
+      githubCompatApi.workItemByOwnerRepo = async (args: { number: number }) => {
         if (args.number === LOADING) {
           return new Promise<never>(() => {})
         }

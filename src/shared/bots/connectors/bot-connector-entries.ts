@@ -253,29 +253,6 @@ export function botConnectorEntries<Connection extends ComposioSignIn, Tool exte
       }
     )
   }
-  if (bot.github) {
-    const removed = bot.github.removedInstallationIds ?? []
-    const orgs = facts.github.installations.filter(
-      (entry) => !removed.includes(entry.installationId)
-    )
-    for (const installation of orgs) {
-      add(
-        {
-          kind: 'github',
-          key: `github:${installation.installationId}`,
-          installation,
-          needsOwner: false
-        },
-        { service: 'GitHub', place: installation.accountLogin }
-      )
-    }
-    if (orgs.length === 0) {
-      add(
-        { kind: 'github', key: 'github', needsOwner: facts.github.needsOwner },
-        { service: 'GitHub' }
-      )
-    }
-  }
   if (bot.google === true && facts.google) {
     const { emails } = facts.google
     // One row for every account, so it names none unless another row is also Google.

@@ -1,3 +1,4 @@
+import { githubCompatApi } from '../../../runtime/github-compat'
 import type { AppStoreGet, AppStoreSet } from '../../types'
 import type { GitHubSlice } from '../github-slice-contract'
 import { isWslDistroNotRunningRefusal } from '../../../../../shared/remote-runtime/wsl-hosts/wsl-distro-not-running-refusal'
@@ -61,7 +62,7 @@ export const createIssueActions = (
                 },
                 { timeoutMs: 30_000, background: options?.background === true }
               )
-            : await window.api.gh.issue({
+            : await githubCompatApi.issue({
                 repoPath,
                 repoId,
                 number,

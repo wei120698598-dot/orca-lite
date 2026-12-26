@@ -2,7 +2,7 @@ import { WorktreeCreateCollisionError } from '../../../../shared/new-workspace/w
 import { isGeneratedWorktreeCreateName } from '../../../../shared/new-workspace/worktree-create-retry-policy'
 import { createRetiredNameLookup } from '../../../../shared/worktree/naming/retired-name-registry'
 import type { BranchConflictKind } from '../../../git/refs/resolution/repo-branch-conflict'
-import { getLocalGitHubPrForBranch } from '../../../github/client/lookup/local-worktree-branch-pr'
+import { getLocalGitHubPrForBranch } from '../../../github-compat'
 import {
   getSelectedReviewBranch,
   isAllowedPushTargetRemoteConflict,

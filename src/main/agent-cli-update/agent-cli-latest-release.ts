@@ -13,7 +13,7 @@ import {
 import { grokUpdateCheckRelease, invalidateGrokUpdateChecks } from './grok-update-check'
 
 export { grokUnifiedFeed, grokUnifiedPointer, type GrokUnifiedFeed }
-import { fetchGitHubPublicApiJson } from '../github/api/github-release-fetch'
+import { fetchGitHubPublicApiJson } from '../github-compat'
 import {
   CLAUDE_MANAGED_RUNTIME,
   claudeUpdateChannel

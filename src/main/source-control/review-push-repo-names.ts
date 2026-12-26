@@ -1,4 +1,4 @@
-import { getReviewBranchSource } from '../github/client/lookup/tracked-upstream-branch'
+import { getReviewBranchSource } from '../github-compat'
 import type { HostedReviewLocalGitOptions } from './hosted-review-git-options'
 
 export type ReviewPushRepoArgs = {

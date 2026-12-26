@@ -1,3 +1,4 @@
+import { githubCompatApi } from '../../../runtime/github-compat'
 import { useEffect, useState, type Dispatch, type SetStateAction } from 'react'
 
 export type LandingStarState = 'loading' | 'starred' | 'not-starred' | 'web-fallback' | 'hidden'
@@ -11,7 +12,7 @@ export function useLandingOrcaStarState(): [
 
   useEffect(() => {
     let cancelled = false
-    void window.api.gh.checkOrcaStarred().then((result) => {
+    void githubCompatApi.checkOrcaStarred().then((result: unknown) => {
       if (cancelled) {
         return
       }

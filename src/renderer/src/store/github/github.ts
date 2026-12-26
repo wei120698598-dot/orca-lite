@@ -1,3 +1,4 @@
+import { githubCompatApi } from '../../runtime/github-compat'
 import { createGitHubSourceCollections } from './sources/source-collections-sync'
 import { createGitHubTaskRecordCache } from './task-records/task-record-cache'
 import { createStore, type StateCreator } from 'zustand'
@@ -112,9 +113,9 @@ export const createGitHubSlice: StateCreator<AppState, [], [], GitHubSlice> = (
   ...createWorkItemMutationActions(set, get),
 
   initGitHubCache: async () => {
-    let persisted: Awaited<ReturnType<typeof window.api.cache.getGitHub>> | null = null
+    let persisted: Awaited<ReturnType<typeof githubCompatApi.getGitHub>> | null = null
     try {
-      persisted = await window.api.cache.getGitHub()
+      persisted = await githubCompatApi.getGitHub()
     } catch (err) {
       console.error('Failed to load GitHub cache from disk:', err)
     }

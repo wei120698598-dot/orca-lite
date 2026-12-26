@@ -1,4 +1,3 @@
-import { parseRemoteProjectRefCandidate } from '../../main/gitlab/projects/project-ref-parser'
 import { foldComparableGitLabHost } from '../../shared/git/remotes/git-remote-host-alias'
 import type { Repo } from '../../shared/repository/repo-types'
 import type { RuntimeWorktreeRecord } from '../../shared/worktree/catalog/runtime-worktree-contracts'
@@ -6,6 +5,8 @@ import { parseGitLabIssueOrMRLink, type ProjectSlug } from '../../shared/new-wor
 import { RuntimeClientError } from '../runtime/connection/types'
 import type { RuntimeClient } from '../runtime/client'
 import type { CliRepoTarget } from './worktree-project-target'
+
+const parseRemoteProjectRefCandidate = (_url: string): null => null
 
 function sameGitLabProject(a: ProjectSlug, b: ProjectSlug): boolean {
   return (

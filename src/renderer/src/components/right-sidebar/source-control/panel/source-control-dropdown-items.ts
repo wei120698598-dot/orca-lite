@@ -19,7 +19,6 @@ import {
 } from '../../../../../../shared/source-control/dropdown/source-control-dropdown-commit-items'
 import { buildRemoteDropdownItems } from '../../../../../../shared/source-control/dropdown/source-control-dropdown-remote-items'
 import { localizedRemoteCopy } from './source-control-dropdown-remote-localized-copy'
-import { buildHostedReviewDropdownItems } from '../review/source-control-dropdown-review-items'
 import { localizedDivergedTwinsNextStep } from '@/lib/source-control/actions/source-control-primary-action'
 
 function localizedCommitDisabledReason(reason: CommitDisabledReason): string {
@@ -216,7 +215,6 @@ export function resolveDropdownItems(
   const { commit, commitPush, commitSync } = buildCommitDropdownItems(ctx, localizedCommitCopy(t))
   const { push, forcePush, pull, fastForward, sync, rebase, fetch, publish } =
     buildRemoteDropdownItems(ctx, localizedRemoteCopy(t))
-  const { createPR, pushCreatePR } = buildHostedReviewDropdownItems(ctx, t)
   const { conflictOperation, isPullRequestOperationActive, globalBusy } = ctx
   const hiddenPrimaryKind = primaryDropdownKind(
     inputs.primaryActionKind,
@@ -300,9 +298,7 @@ export function resolveDropdownItems(
     pull,
     sync,
     fastForward,
-    publish,
-    createPR,
-    pushCreatePR
+    publish
   ].flatMap((item) =>
     !isPullRequestOperationActive && pullFirstRows.has(item.kind)
       ? [pullFirstRow(item)]

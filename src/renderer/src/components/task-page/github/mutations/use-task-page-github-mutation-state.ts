@@ -1,3 +1,4 @@
+import { githubCompatApi } from '../../../../runtime/github-compat'
 import type { TaskPageGroups } from '../../task-page-groups'
 import { getGitHubTaskKind } from '../../../../../../shared/work-items/task-github-search'
 import { useMemo, useLayoutEffect, useEffect, useCallback, useRef } from 'react'
@@ -53,11 +54,15 @@ export function useTaskPageGitHubMutationState(
   }, [githubWorkItemMutationQueryKey])
   useEffect(() => {
     let cancelled = false
-    void window.api.gh
+    void githubCompatApi
       .viewer()
-      .then((viewer) => {
+      .then((viewer: unknown) => {
         if (!cancelled) {
-          setGitHubViewerLogin(viewer?.login ?? null)
+          setGitHubViewerLogin(
+            typeof viewer === 'object' && viewer !== null && 'login' in viewer
+              ? String(viewer.login)
+              : null
+          )
         }
       })
       .catch(() => {

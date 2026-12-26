@@ -1,3 +1,4 @@
+import { githubCompatApi } from '../../../runtime/github-compat'
 import { adoptSavedWorkspaceUnread } from '@/store/slices/workspace-attention/saved-workspace-unread'
 import { applyLocalWorktreeMetadataSet } from './worktree-metadata-set-events'
 import { applyWorktreeHeadIdentities } from '@/store/slices/worktrees/listing/worktree-head-identity-apply'
@@ -136,14 +137,15 @@ export function registerProjectCatalogIpcBridge(
     }) ?? (() => {})
   )
 
-  if (window.api.gh?.onPRRefreshEvent) {
+  if (githubCompatApi?.onPRRefreshEvent) {
     unsubs.push(
-      window.api.gh.onPRRefreshEvent((event) => {
+      // oxlint-disable-next-line typescript/no-explicit-any
+      githubCompatApi.onPRRefreshEvent((event: any) => {
         useAppStore.getState().applyGitHubPRRefreshEvent(event)
       })
     )
   }
-  const unsubscribePRRefreshBackendReady = window.api.gh?.onPRRefreshBackendReady?.(() => {
+  const unsubscribePRRefreshBackendReady = githubCompatApi?.onPRRefreshBackendReady?.(() => {
     useAppStore.getState().bumpGitHubPRVisibleRefreshGeneration()
   })
   if (unsubscribePRRefreshBackendReady) {

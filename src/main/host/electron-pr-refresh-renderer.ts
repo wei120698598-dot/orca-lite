@@ -1,13 +1,12 @@
 import { webContents } from 'electron'
-import type { PRRefreshRendererPort } from '../github/pull-requests/refresh/pr-refresh-renderer-port'
 import { sendToAllFullWindows } from '../window/app-window-routing'
 
-export const electronPRRefreshRenderer: PRRefreshRendererPort = {
-  isRendererOpen: (webContentsId) => {
+export const electronPRRefreshRenderer = {
+  isRendererOpen: (webContentsId: number) => {
     const contents = webContents.fromId(webContentsId)
     return contents !== undefined && !contents.isDestroyed()
   },
-  sendToTrustedUI: (channel, payload) => {
+  sendToTrustedUI: (channel: string, payload: unknown) => {
     sendToAllFullWindows(channel, payload)
   }
 }

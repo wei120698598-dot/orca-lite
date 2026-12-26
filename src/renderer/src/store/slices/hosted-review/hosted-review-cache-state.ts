@@ -1,3 +1,4 @@
+import { githubCompatApi } from '../../../runtime/github-compat'
 import type { LinkedReviewHints } from './hosted-review-cache-identity'
 import {
   type CreateHostedReviewInput,
@@ -281,7 +282,7 @@ export async function requestHostedReviewForBranch(
           // Remote git/gh, especially Windows paths, can be slow; main queue bounds concurrency so longer timeout cannot cause stampedes.
           { timeoutMs: 30_000, background }
         )
-      : await window.api.hostedReview.forBranch(ipcArgs)
+      : await githubCompatApi.forBranch(ipcArgs)
   )
 }
 

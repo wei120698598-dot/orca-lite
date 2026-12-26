@@ -2,7 +2,6 @@ import { join } from 'node:path'
 import type * as Service from '../../src/main/backend/node-service-environment'
 import type * as Hooks from '../../src/main/agent-hooks/installation/managed-agent-hook-controls'
 import type * as DaemonSocket from '../../src/main/daemon/endpoint/publication/daemon-socket-endpoint-path'
-import type * as GitLab from '../../src/main/gitlab/projects/project-ref-parser'
 import type * as ServeUpdate from '../../src/main/managed-server/orcad-serve-update-runtime'
 import type * as Doctor from '../../src/main/environment-doctor/environment-doctor-host'
 import type * as SkillHost from '../../src/main/skills/bundled-skill-install/bundled-skill-local-host'
@@ -27,8 +26,6 @@ export const CLI_INVOCATIONS = {
     entry: typeof DaemonSocket,
     dir: string
   ) => entry.daemonSocketDirIsTrusted(join(dir, 'daemon.sock')),
-  'gitlab/projects/project-ref-parser': (entry: typeof GitLab) =>
-    entry.parseRemoteProjectRefCandidate('https://gitlab.com/example/project.git'),
   'managed-server/orcad-serve-update-runtime': (entry: typeof ServeUpdate) =>
     entry.resolveOrcadActivationReadinessTimeout(undefined, 1000),
   'environment-doctor/environment-doctor-host': (entry: typeof Doctor) =>

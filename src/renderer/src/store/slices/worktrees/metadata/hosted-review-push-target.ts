@@ -49,11 +49,12 @@ export async function resolveGitLabReviewPushTarget(
             { repo: repoId, mrIid },
             { timeoutMs: 30_000 }
           )
-    if ('error' in result) {
-      console.warn(`Failed to resolve push target for MR !${mrIid}: ${result.error}`)
+    const outcome = result as { error: string } | { pushTarget: GitPushTarget }
+    if ('error' in outcome) {
+      console.warn(`Failed to resolve push target for MR !${mrIid}: ${outcome.error}`)
       return undefined
     }
-    return result.pushTarget
+    return outcome.pushTarget
   } catch (error) {
     console.warn(
       `Failed to resolve push target for MR !${mrIid}:`,

@@ -246,10 +246,8 @@ export class RuntimeWorkspacesPart implements RuntimeWorkspaces {
     return this.reviewBase.resolveForPullRequest(...args)
   }
 
-  resolveManagedMrBase(
-    ...args: Parameters<RuntimeWorktreeReviewBase['resolveForMergeRequest']>
-  ): ReturnType<RuntimeWorktreeReviewBase['resolveForMergeRequest']> {
-    return this.reviewBase.resolveForMergeRequest(...args)
+  resolveManagedMrBase(_args: unknown): Promise<{ error: string }> {
+    return Promise.resolve({ error: 'GitLab is not supported in Orca Lite' })
   }
 
   clearOptimisticReconcileToken(worktreeId: string): void {

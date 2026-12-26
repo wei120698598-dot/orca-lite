@@ -1,4 +1,3 @@
-import type { SourceControlStoreActions } from '../listing/use-store-actions'
 import type { SourceControlWorktreeContext } from '../listing/use-worktree-context'
 import type { SourceControlWorktreeOperationState } from '../panel/use-worktree-operation-state'
 import type { SourceControlCreatePrIntentTarget } from './use-create-pr-intent-target'
@@ -191,7 +190,6 @@ export type CreatePrIntentReviewOptions = Pick<
   'prBase' | 'prBody'
 > & {
   activeRepo: SourceControlWorktreeContext['activeRepo']
-  createHostedReview: SourceControlStoreActions['createHostedReview']
   operationStore: SourceControlWorktreeOperationState['operationStore']
   getCreatePrIntentOperationTarget: SourceControlCreatePrIntentTarget['getCreatePrIntentOperationTarget']
   handlePullRequestCreated: SourceControlHostedReviewCreated['handlePullRequestCreated']

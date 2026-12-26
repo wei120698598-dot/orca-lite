@@ -1,6 +1,4 @@
 import { shouldForcePushWithLeaseForUpstream } from '../../git/remotes/git-upstream-status'
-import { supportsHostedReviewCreation } from '../hosted-review/hosted-review-creation-providers'
-import { resolveCreateReviewIntentEligibility } from './source-control-create-review-intent'
 import { resolveSourceControlPrimaryActionDuringRemoteOp } from './source-control-primary-action-in-flight'
 import type {
   SourceControlCommitAreaPrimaryActionDecision,
@@ -23,22 +21,10 @@ export function resolveSourceControlPrimaryActionDecision(
     upstreamStatus,
     prState,
     isPRStateLoading,
-    hostedReviewCreation,
     branchCommitsAhead,
     hasCurrentBranch = true,
-    canPushLinkedReviewWithoutUpstream = false,
-    isPrIntentInFlight = false,
-    isHostedReviewCreationLoading = false
+    canPushLinkedReviewWithoutUpstream = false
   } = inputs
-
-  if (isPrIntentInFlight) {
-    return {
-      kind: 'create_pr_intent',
-      labelIntent: 'create_pr',
-      titleIntent: 'prepare_review',
-      disabled: true
-    }
-  }
 
   if (isCommitting) {
     return {
@@ -63,24 +49,6 @@ export function resolveSourceControlPrimaryActionDecision(
       titleIntent: 'resolve_conflicts_before_commit',
       disabled: true
     }
-  }
-
-  if (
-    isHostedReviewCreationLoading &&
-    hostedReviewCreation &&
-    shouldOfferCreateReviewLoadingAction(hostedReviewCreation)
-  ) {
-    return {
-      kind: 'create_pr',
-      labelIntent: 'create_pr',
-      titleIntent: 'checking_review_creation',
-      disabled: true
-    }
-  }
-
-  const createPrIntent = resolveCreatePrIntentDecision(inputs)
-  if (createPrIntent) {
-    return createPrIntent
   }
 
   const hasStaged = stagedCount > 0
@@ -209,15 +177,6 @@ export function resolveSourceControlPrimaryActionDecision(
     }
   }
 
-  if (hostedReviewCreation?.canCreate) {
-    return {
-      kind: 'create_pr',
-      labelIntent: 'create_pr',
-      titleIntent: 'create_review',
-      disabled: false
-    }
-  }
-
   return {
     kind: 'commit',
     labelIntent: 'commit',
@@ -228,18 +187,6 @@ export function resolveSourceControlPrimaryActionDecision(
         : 'nothing_to_commit_up_to_date',
     disabled: true
   }
-}
-
-function shouldOfferCreateReviewLoadingAction(
-  hostedReviewCreation: SourceControlPrimaryActionDecisionInputs['hostedReviewCreation']
-): boolean {
-  if (!supportsHostedReviewCreation(hostedReviewCreation?.provider)) {
-    return false
-  }
-  return (
-    hostedReviewCreation.blockedReason !== 'existing_review' &&
-    hostedReviewCreation.blockedReason !== 'unsupported_provider'
-  )
 }
 
 export function resolveSourceControlCommitAreaPrimaryActionDecision(
@@ -253,48 +200,11 @@ export function resolveSourceControlCommitAreaPrimaryActionDecision(
   }) as SourceControlCommitAreaPrimaryActionDecision
 }
 
-/** Desktop commit area: once nothing is left to commit, push or pull, the next step is opening the review. */
 export function resolveSourceControlDesktopCommitAreaPrimaryActionDecision(
   inputs: SourceControlPrimaryActionDecisionInputs
 ): SourceControlPrimaryActionDecision {
   const decision = resolveSourceControlCommitAreaPrimaryActionDecision(inputs)
-  if (
-    decision.titleIntent === 'nothing_to_commit_up_to_date' &&
-    inputs.hostedReviewCreation?.canCreate === true &&
-    !inputs.isPrIntentInFlight
-  ) {
-    return {
-      kind: 'create_pr',
-      labelIntent: 'create_pr',
-      titleIntent: 'create_review',
-      disabled: false
-    }
-  }
   return decision
-}
-
-function resolveCreatePrIntentDecision(
-  inputs: SourceControlPrimaryActionDecisionInputs
-): SourceControlPrimaryActionDecision | null {
-  const createPrIntent = resolveCreateReviewIntentEligibility({
-    stagedCount: inputs.stagedCount,
-    hasStageableChanges: inputs.hasStageableChanges,
-    hasMessage: inputs.hasMessage,
-    hasUnresolvedConflicts: inputs.hasUnresolvedConflicts,
-    upstreamStatus: inputs.upstreamStatus,
-    hostedReviewCreation: inputs.hostedReviewCreation,
-    branchCommitsAhead: inputs.branchCommitsAhead,
-    hasCurrentBranch: inputs.hasCurrentBranch
-  })
-  if (!createPrIntent.eligible) {
-    return null
-  }
-  return {
-    kind: 'create_pr_intent',
-    labelIntent: 'create_pr',
-    titleIntent: 'prepare_review',
-    disabled: false
-  }
 }
 
 function resolveLinkedReviewSourceControlPrimaryAction(args: {

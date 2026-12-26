@@ -2,7 +2,6 @@ import type { FeatureInteractionId } from '#shared/feature-education/interaction
 import type { PersistedUIState } from '#shared/orca-profiles/persisted-ui-state-types'
 import { HEADLESS_RUNTIME_WINDOW_ID } from '#shared/remote-runtime/session-graph/runtime-session-contracts'
 import type { PersistedTrustedOrcaHooks } from '#shared/workspace-setup/orca-yaml-hook-types'
-import type { HostPRCache } from '../../github/pull-requests/refresh/host-pr-cache-backfill'
 // Keeps the host list's epoch following sign-ins while chat MCP launch code stays lazy.
 import '../../mcp-servers/mcp-host-list-epoch-sync'
 import { onMcpHostListSignInChanged } from '../../mcp-servers/mcp-host-list-sign-in'
@@ -44,6 +43,7 @@ import { agentCliAutoUpdate } from './runtime-agent-cli-auto-update'
 import type { RuntimeCommands, RuntimeCommandsDeps } from './runtime-commands-contract'
 
 export class RuntimeCommandsPart implements RuntimeCommands {
+  hostPRCache: { backfill: (options?: unknown) => Promise<void> } | null
   readonly runtimeFileTargets: RuntimeWorkspaceFileTargets
   readonly workspaceFileTargets: RuntimeWorkspaceFileTargetLookup
   readonly files: RuntimeFileCommands
@@ -57,7 +57,6 @@ export class RuntimeCommandsPart implements RuntimeCommands {
   readonly repositoryHooks: LazyRuntimeRepositoryHooksCommands
   readonly repositoryIssueCommand: LazyRuntimeRepositoryIssueCommand
   /** Set only on a renderer-less host (orcad), whose served PR reads must fill its own cache. */
-  hostPRCache: HostPRCache | null = null
 
   readonly clientSettings: RuntimeClientSettingsController
   readonly skillCommands: RuntimeSkillCommandOwner
@@ -78,7 +77,7 @@ export class RuntimeCommandsPart implements RuntimeCommands {
   readonly workspacePorts = new RuntimeWorkspacePortCommands({
     requireStore: () => this.deps.host.requireStore(),
     listResolvedWorktrees: () => this.deps.catalog.listResolvedWorktrees(),
-    resolveRuntimeFileTarget: (selector) => this.resolveRuntimeFileTarget(selector)
+    resolveRuntimeFileTarget: (selector: string) => this.resolveRuntimeFileTarget(selector)
   })
   // A sign-in finishing, failing to start or getting lost changes a row outside mcpServers.* calls.
   readonly stopMcpServerSignInWatch = onMcpHostListSignInChanged((meta) =>
@@ -104,8 +103,9 @@ export class RuntimeCommandsPart implements RuntimeCommands {
     this.closeFileWatchersForRemoval = watcherRemoval.close
     this.acquireFileWatcherRemoval = watcherRemoval.acquire
 
+    this.hostPRCache = null
     this.gitCommands = createRuntimeGitCommands(deps, this.runtimeFileTargets)
-    const repositories = createRepositoryControls(deps, () => this.hostPRCache)
+    const repositories = createRepositoryControls(deps)
     this.reviews = repositories.reviews
     this.repositoryHooks = repositories.repositoryHooks
     this.repositoryIssueCommand = repositories.repositoryIssueCommand
@@ -174,7 +174,7 @@ export class RuntimeCommandsPart implements RuntimeCommands {
           {
             legacySessionTabIds: host.inputs.legacyStructuredSessionTabIds,
             teammateHomeBots: () => host.store?.getBots?.() ?? [],
-            resolveRuntimeFileTarget: (selector) => this.resolveRuntimeFileTarget(selector),
+            resolveRuntimeFileTarget: (selector: string) => this.resolveRuntimeFileTarget(selector),
             store: () => host.requireStore()
           },
           options

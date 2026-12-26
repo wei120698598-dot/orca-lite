@@ -1,3 +1,4 @@
+import { githubCompatApi } from '../../../runtime/github-compat'
 import type { AppState } from '../../types'
 import type {
   GitHubPRRefreshAlias,
@@ -77,16 +78,22 @@ export function enqueueLocalGitHubPRRefresh(
   },
   onNotQueued?: () => void | Promise<unknown>
 ): void {
-  const enqueue = window.api.gh.enqueuePRRefresh
+  const enqueue = githubCompatApi.enqueuePRRefresh
   if (!enqueue) {
     return
   }
   // Why: renderer refresh triggers are best-effort — main may reject stale paths, and this must not become an unhandled-rejection crash.
   void enqueue(args)
-    .then((queued) =>
-      queued === false || queued?.kind === 'fallback' ? onNotQueued?.() : undefined
+    .then((queued: unknown) =>
+      queued === false ||
+      (typeof queued === 'object' &&
+        queued !== null &&
+        'kind' in queued &&
+        queued.kind === 'fallback')
+        ? onNotQueued?.()
+        : undefined
     )
-    .catch((err) => {
+    .catch((err: unknown) => {
       console.warn('Failed to enqueue PR refresh:', err)
     })
 }

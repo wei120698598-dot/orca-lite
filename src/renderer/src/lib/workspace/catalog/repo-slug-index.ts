@@ -1,3 +1,4 @@
+import { githubCompatApi } from '../../../runtime/github-compat'
 // Index project owner/repo slugs to path-backed Repo rows lazily via owner-routed gh.repoSlug. Exclude unresolved repos and retain unknown-repo fallback; rebuild on catalog changes, with cached main-process remote resolution.
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
@@ -101,7 +102,7 @@ export async function resolveRepoSlug(repo: Repo): Promise<string | null> {
               { repo: repo.id },
               { timeoutMs: 30_000 }
             )
-          : await window.api.gh.repoSlug({ repoPath: repo.path, repoId: repo.id })
+          : await githubCompatApi.repoSlug({ repoPath: repo.path, repoId: repo.id })
       if (!result) {
         return commit(null)
       }

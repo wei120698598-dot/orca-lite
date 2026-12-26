@@ -3,7 +3,6 @@ import {
   Files,
   GitBranch,
   House,
-  ListChecks,
   MessagesSquare,
   Plug,
   Users,
@@ -17,7 +16,6 @@ export function getDefaultRightSidebarActivityItems({
   t,
   explorerShortcut,
   sourceControlShortcut,
-  checksShortcut,
   portsShortcut,
   isBot = false,
   showsHomeTab = isBot,
@@ -116,24 +114,10 @@ export function getDefaultRightSidebarActivityItems({
       folderOnly: true
     },
     {
-      id: 'pr-checks',
-      icon: ListChecks,
-      title: t('auto.components.right.sidebar.index.parentPrChecks', 'PR Checks'),
-      shortcut: '',
-      folderOnly: true
-    },
-    {
       id: 'source-control',
       icon: GitBranch,
       title: t('auto.components.right.sidebar.index.0314901467', 'Source Control'),
       shortcut: sourceControlShortcut === 'Unassigned' ? '' : sourceControlShortcut,
-      gitOnly: true
-    },
-    {
-      id: 'checks',
-      icon: ListChecks,
-      title: t('auto.components.right.sidebar.index.83a10e3c44', 'Checks'),
-      shortcut: checksShortcut === 'Unassigned' ? '' : checksShortcut,
       gitOnly: true
     },
     {

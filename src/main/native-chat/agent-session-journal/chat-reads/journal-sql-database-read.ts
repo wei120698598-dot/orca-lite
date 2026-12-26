@@ -1,6 +1,6 @@
 import { journalChatEpoch } from '../sql-reader/journal-sql-read-transaction'
 import type Database from '../../../sqlite/sync-database'
-import { readPRWatchStorage } from '../../../github/pr-watch/pr-watch-storage'
+import { readPRWatchStorage } from '../../../github-compat'
 import { readRewindCheckpointStorage } from '../../checkpoints/rewind-checkpoint-sqlite'
 import { loadAgentSessionStoreRows } from '../../../runtime/agent-session/records/agent-session-record-rows'
 import { storedAgentSessionBackground } from '../../../runtime/agent-session/records/agent-session-tab-table'

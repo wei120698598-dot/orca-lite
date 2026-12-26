@@ -48,12 +48,11 @@ export function getAutomationSourceDisplay(
 
 function getProviderLabel(provider: TaskSourceContext['provider']): string {
   switch (provider) {
-    case 'github':
-      return 'GitHub'
-    case 'gitlab':
-      return 'GitLab'
     case 'linear':
       return 'Linear'
+    case 'github':
+    case 'gitlab':
+      return ''
     case 'jira':
       return 'Jira'
   }

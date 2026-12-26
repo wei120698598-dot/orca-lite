@@ -1,3 +1,4 @@
+import { githubCompatApi } from '../../../runtime/github-compat'
 import { readAppRuntimeStatuses } from '@/store/slices/runtime-status/views/app-runtime-status-binding'
 import { capturePRCheckContract } from '@/lib/source-control/checks/pr-check-observation-contract'
 import type { AppState, AppStoreGet, AppStoreSet } from '../../types'
@@ -7,7 +8,7 @@ import type {
   PRCheckRunDetails
 } from '../../../../../shared/github/checks/check-types'
 import { callRuntimeRpc } from '../../../runtime/rpc/calls/runtime-rpc-call'
-import { withGitHubCheckDetailsTimeout } from '@/runtime/repository-github/github-check-details-timeout'
+import { withGitHubCheckDetailsTimeout } from '../../../runtime/github-compat'
 import { normalizeCheckRunDetailsLogTails } from '@/lib/source-control/checks/check-run-details-log-normalization'
 import { syncPRChecksStatus } from './github-checks'
 import { checkRunDetailsReadError } from './check-run-details-read-error'
@@ -179,7 +180,7 @@ export const createCheckActions = (
               },
               { timeoutMs: 30_000 }
             )
-          : window.api.gh.prChecks({
+          : githubCompatApi.prChecks({
               repoPath,
               repoId,
               prNumber,
@@ -191,11 +192,11 @@ export const createCheckActions = (
               ...(userRefresh ? { userRefresh: true } : {})
             })
       // If this read fails, the read it replaced still lands its answer, which is newer than the cache.
-      const checks = await reply.catch(async (err: unknown) => {
+      const checks = await reply!.catch(async (err: unknown) => {
         if (!replaced?.reply) {
           throw err
         }
-        return replaced.reply.catch(() => {
+        return replaced.reply!.catch(() => {
           throw err
         })
       })
@@ -255,7 +256,8 @@ export const createCheckActions = (
       const requestTarget = requestContext.target
       const rawDetails =
         requestTarget.kind === 'environment'
-          ? await withGitHubCheckDetailsTimeout((signal) =>
+          ? // oxlint-disable-next-line typescript/no-explicit-any
+            await withGitHubCheckDetailsTimeout((signal: any) =>
               callRuntimeRpc(
                 { kind: 'environment', environmentId: requestTarget.environmentId },
                 'github.prCheckDetails',
@@ -272,7 +274,7 @@ export const createCheckActions = (
               )
             )
           : await withGitHubCheckDetailsTimeout(() =>
-              window.api.gh.prCheckDetails({
+              githubCompatApi.prCheckDetails({
                 repoPath,
                 repoId,
                 checkRunId: args.checkRunId,

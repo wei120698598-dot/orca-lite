@@ -11,7 +11,7 @@ import type { WorkspaceAttachment, WorkspaceLinkedItem } from '../../shared/work
 import type { GitLabIssueInfo } from '../../shared/gitlab/gitlab-types'
 import type { IssueInfo } from '../../shared/github/pull-requests/pull-request-types'
 import type { GitRuntimeOptions } from '../git/command-runner/git-runtime-options'
-import { getIssue as getGitHubIssue } from '../github/issues/issues'
+import { getIssue as getGitHubIssue } from '../github-compat'
 import { resolveGitHubApiRepositoryCandidates } from '../github/repositories/github-api-repository'
 
 export type PullRequestLinkedIssueMeta = {
@@ -119,17 +119,7 @@ export async function loadPullRequestLinkedIssue(
   }
 
   const read: LinkedIssueRead | undefined =
-    provider === 'github'
-      ? { issue: await readGitHubIssue(args, number) }
-      : await (
-          await import('../gitlab/issues/linked-gitlab-issue')
-        ).getLinkedGitLabIssue(
-          args.repoPath,
-          number,
-          [args.meta.linkedWorkItem, ...(args.meta.linkedItems ?? [])],
-          args.connectionId,
-          args.localGitOptions
-        )
+    provider === 'github' ? { issue: await readGitHubIssue(args, number) } : undefined
 
   // Others can read the PR, so text of an outside issue, which may be private, stays out of the prompt.
   if (read?.issue === undefined) {

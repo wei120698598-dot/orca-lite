@@ -35,8 +35,9 @@ export async function resolveGitLabMrStartPointForRepo({
           { repo: repoId, ...mrFields },
           { timeoutMs: 30_000 }
         )
-  if ('error' in result) {
-    throw new Error(reviewStartPointErrorText(result))
+  const outcome = result as { error: string } | GitLabMrStartPoint
+  if ('error' in outcome) {
+    throw new Error(reviewStartPointErrorText(outcome))
   }
-  return result
+  return outcome
 }

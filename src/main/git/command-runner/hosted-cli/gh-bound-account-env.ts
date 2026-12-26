@@ -38,7 +38,7 @@ export async function resolveBoundGhExecEnv(
     createGhBoundAccountHostMismatchError,
     createGhBoundAccountUnavailableError,
     resolveGhAccountToken
-  } = await import('../../../github/accounts/gh-account-token')
+  } = await import('../../../github-compat')
   const normalized = normalizeGhAccountBinding(binding)
   if (!normalized) {
     throw createGhBoundAccountUnavailableError(binding)

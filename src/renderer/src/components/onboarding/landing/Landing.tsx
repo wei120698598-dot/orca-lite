@@ -1,3 +1,4 @@
+import { githubCompatApi } from '../../../runtime/github-compat'
 import { useEffect, useEffectEvent, useMemo, useRef, useState } from 'react'
 import { AlertTriangle, ExternalLink, FolderPlus, GitBranchPlus, Star, X } from 'lucide-react'
 import { cn } from '../../../lib/class-names'
@@ -72,7 +73,7 @@ function GitHubStarButton({
       return
     }
     setState('starred')
-    const ok = await window.api.gh.starOrca('landing')
+    const ok = await githubCompatApi.starOrca('landing')
     if (!ok) {
       if (mountedRef.current) {
         setState('web-fallback')

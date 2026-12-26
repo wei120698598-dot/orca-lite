@@ -1,5 +1,4 @@
 import { projectGroupHookOwner } from '#shared/workspace-setup/hooks/workspace-hook-owner'
-import type { HostPRCache } from '../../github/pull-requests/refresh/host-pr-cache-backfill'
 import { getWorktreeCreatePrefetchGitOptions } from '../../workspaces/execution-host/project-runtime-git-options'
 import type { RuntimeCommandsDeps } from '../construction/runtime-commands-contract'
 import {
@@ -15,10 +14,11 @@ export type RepositoryControls = {
 }
 
 /** Wires a repository's hosted reviews, orca.yaml hooks and issue command. */
-export function createRepositoryControls(
-  { host, catalog, workspaces }: Pick<RuntimeCommandsDeps, 'host' | 'catalog' | 'workspaces'>,
-  getPRCache: () => HostPRCache | null
-): RepositoryControls {
+export function createRepositoryControls({
+  host,
+  catalog,
+  workspaces
+}: Pick<RuntimeCommandsDeps, 'host' | 'catalog' | 'workspaces'>): RepositoryControls {
   return {
     reviews: new RuntimeReviewCommands({
       getStore: () => host.store,
@@ -27,8 +27,7 @@ export function createRepositoryControls(
       resolveTarget: (args) => catalog.resolveHostedReviewTarget(args),
       getExecutionOptions: (repo, admissionTier) =>
         catalog.getHostedReviewExecutionOptions(repo, admissionTier),
-      getStats: () => host.inputs.stats,
-      getPRCache
+      getStats: () => host.inputs.stats
     }),
     repositoryHooks: new LazyRuntimeRepositoryHooksCommands({
       resolveRepo: (selector) => catalog.resolveRepoSelector(selector),

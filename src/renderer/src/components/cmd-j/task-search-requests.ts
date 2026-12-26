@@ -4,7 +4,6 @@ import {
   linearStatusForTarget
 } from '@/runtime/linear/runtime-linear-client'
 import { ipcOrRuntimeTargetForHostId } from '@/runtime/rpc/targets/runtime-client-target'
-import { gitLabApiFor } from '@/runtime/repository-gitlab/gitlab-owner-api'
 import { resolveJiraSourceHostId } from '../../../../shared/jira/jira-source-host'
 import {
   getRepoExecutionHostId,
@@ -131,41 +130,7 @@ export function createCmdJTaskSearchRequests(args: {
                 makeCmdJTaskSearchResult({ provider, issue }, source, repo.id, hostLabel, repo.path)
               )
           }
-          const result = await gitLabApiFor({
-            repoPath: repo.path,
-            repoId: repo.id,
-            sourceContext: source,
-            repoOwnerExecutionHostId: getRepoExecutionHostId(repo)
-          }).listWorkItems({
-            repoPath: repo.path,
-            repoId: repo.id,
-            sourceContext: source,
-            state: 'opened',
-            page: 1,
-            perPage: RESULT_LIMIT,
-            query,
-            ...(wakeWslDistro ? { wakeWslDistro: true } : {})
-          })
-          if (result.error?.type === 'not_found') {
-            return []
-          }
-          if (result.error && result.items.length === 0) {
-            throw new Error(result.error.message)
-          }
-          return result.items
-            .filter((issue) => issue.type === 'issue' && issue.state === 'opened')
-            .map((issue) => {
-              const item = { ...issue, repoId: repo.id }
-              const itemSource =
-                getTaskPageRepoSourceContext(repo, provider, issue.projectRef) ?? source
-              return makeCmdJTaskSearchResult(
-                { provider, issue: item },
-                itemSource,
-                repo.id,
-                hostLabel,
-                repo.path
-              )
-            })
+          return []
         }
       })
     }

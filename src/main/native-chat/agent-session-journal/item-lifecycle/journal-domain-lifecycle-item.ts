@@ -2,8 +2,8 @@ import {
   verifiedPushEdges,
   checkedPRActionOutput,
   incompletePrEvidence
-} from '../../../github/pr-watch/pr-action-output'
-import { capturePRPendingAction } from '../../../github/pr-watch/pr-pending-actions'
+} from '../../../github-compat'
+import { capturePRPendingAction } from '../../../github-compat'
 import { withUncappedToolOutput } from '../output/journal-tool-output-cap'
 import type Database from '../../../sqlite/sync-database'
 import { agentJournalSubmissionKey } from '../../../../shared/agent-session/journal/agent-session-journal-item-key'

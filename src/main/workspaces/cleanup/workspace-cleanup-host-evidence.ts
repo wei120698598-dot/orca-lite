@@ -29,8 +29,8 @@ import {
   linkedPRAttemptKey,
   takeBoundedUnblockedBackfillTargets,
   type HostPRBackfillWorktree
-} from '../../github/pull-requests/refresh/host-pr-cache-read'
-import { hostPRCacheKey } from '../../github/pull-requests/refresh/host-pr-cache-recording'
+} from '../../github-compat'
+import { hostPRCacheKey } from '../../github-compat'
 import {
   readWorkspaceCleanupPRBackfillState,
   readWorkspaceCleanupPRVerifiedAt

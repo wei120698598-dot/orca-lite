@@ -1,5 +1,5 @@
 import type { JournalDomainItemWrite, JournalDomainItemCommit } from './journal-domain-item-write'
-import { capturePRPendingAction } from '../../../github/pr-watch/pr-pending-actions'
+import { capturePRPendingAction } from '../../../github-compat'
 import { withUncappedToolOutput } from '../output/journal-tool-output-cap'
 import { PULL_REQUEST_EVENT_PRESENTATION } from '../../../../shared/native-chat/transcript/notices/native-chat-pull-request-event'
 import { JournalSqlScope } from '../chat-reads/journal-sql-scope'

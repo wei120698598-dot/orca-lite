@@ -1,3 +1,4 @@
+import { githubCompatApi } from '../../../runtime/github-compat'
 import type { AppStoreGet, AppStoreSet } from '../../types'
 import type { GitHubSlice } from '../github-slice-contract'
 import { findRepoForGitHubOwner } from '../repositories/repository-routing'
@@ -93,7 +94,7 @@ export const createReviewThreadActions = (
                   },
                   { timeoutMs: 30_000 }
                 )
-              : await window.api.gh.resolveReviewThread({
+              : await githubCompatApi.resolveReviewThread({
                   repoPath,
                   repoId,
                   threadId,

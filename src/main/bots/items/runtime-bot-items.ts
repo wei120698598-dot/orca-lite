@@ -15,11 +15,7 @@ import {
   withdrawBotItemQuestion,
   type AnnouncedBotItemQuestions
 } from './bot-item-question-notice'
-import {
-  disposePrRefreshPool,
-  fetchLiveBotItemPrState,
-  type LivePrCheckResult
-} from './bot-item-close-guard'
+import { fetchLiveBotItemPrState, type LivePrCheckResult } from './bot-item-close-guard'
 import { botItemsStoreFile } from './bot-items-input'
 import { access } from 'node:fs/promises'
 import { getProfileUserDataPath } from '../../orca-profiles/profile-storage-paths'
@@ -123,7 +119,6 @@ export function runtimeBotItems(runtime: {
   const disposeHost = host.dispose.bind(host)
   host.dispose = () => {
     stopMailNotices()
-    disposePrRefreshPool(refreshPrState)
     disposeHost()
   }
   const withdrawReplacedQuestion = (uid: string): void =>

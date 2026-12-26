@@ -32,12 +32,9 @@ export type CommitAreaProps = {
   remoteActionError: string | null
   // Next step for whitespace-twin divergence, shown under the action.
   divergedTwinsNotice?: string | null
-  createPrIntentNotice?: CreatePrIntentNotice | null
   isCommitting: boolean
   isFixingCommitFailureWithAI: boolean
   isFixingPushFailureWithAI: boolean
-  isCreatingPr?: boolean
-  isCreatePrIntentInFlight?: boolean
   showComposer?: boolean
   sourceControlAiActionsVisible: boolean
   aiAgentConfigured: boolean
@@ -79,7 +76,6 @@ export type CommitNoticesProps = Pick<
   | 'commitFailureRecoveryPrompt'
   | 'pushRecovery'
   | 'remoteActionError'
-  | 'createPrIntentNotice'
   | 'generateError'
   | 'sourceControlAiActionsVisible'
   | 'isFixingCommitFailureWithAI'

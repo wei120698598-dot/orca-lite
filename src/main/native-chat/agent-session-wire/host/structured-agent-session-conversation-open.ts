@@ -1,5 +1,5 @@
 import { isPermanentJournalFailure } from '../recovery/structured-agent-session-recovery-retry'
-import { prWatchStorage } from '../../../github/pr-watch/pr-watch-storage'
+import { prWatchStorage } from '../../../github-compat'
 // Open and settle the crash boundary before any reader, command or child: damaged journals fail;
 // handed-over sends remain permanently unknown. Unhanded personal text becomes a paused card,
 // other unhanded sends are rejected (journal-unsent-send-hold.ts / queued-message-pause.ts).
@@ -193,7 +193,7 @@ export async function openStructuredAgentSessionConversationJournal(
         return { session }
       }
       // CI lines that landed while the chat was closed go in before any new turn can start.
-      const delivery = await import('../../../github/pr-watch/pr-event-delivery')
+      const delivery = await import('../../../github-compat')
       await delivery.deliverPendingPullRequestEvents({
         database: prWatchStorage(deps.journalDatabase),
         journal,

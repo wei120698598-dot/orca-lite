@@ -14,8 +14,8 @@ import {
 import { getReadonlyWorkspaceAttachments } from '../../../shared/workspace-attachments/workspace-attachments'
 import { isGitHubPRSuppressed } from '../../../shared/worktree/hosted-review/github-pr-suppression'
 import type { WorkspaceAttachment, Worktree } from '../../../shared/worktree/types'
-import { HOST_PR_BACKFILL_TTL_MS } from '../../github/pull-requests/refresh/host-pr-cache-backfill'
-import { cachedGitHubPRUrl } from '../../github/pull-requests/refresh/host-pr-cache-read'
+import { HOST_PR_BACKFILL_TTL_MS } from '../../github-compat'
+import { cachedGitHubPRUrl } from '../../github-compat'
 import {
   buildHeldFileAncestorKeySet,
   normalizePathForContainment

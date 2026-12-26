@@ -10,7 +10,7 @@ import {
   sharedCodexServersEnabled,
   withEffectiveSharedCodexServersSetting
 } from '../../codex/app-server/shared-servers/codex-shared-server-rollout'
-import { keepMainRecordedPREntries } from '../../github/pull-requests/refresh/main-recorded-pr-entries'
+import { keepMainRecordedPREntries } from '../../github-compat'
 import type { Store } from '../../persistence/loading-store/store'
 import type { IpcHandleRegistrar } from '../lazy-ipc-handle-group'
 import { readSettingsWithRuntimeEnvironmentPreference } from '../runtime-environments/catalog/runtime-environment-preference'

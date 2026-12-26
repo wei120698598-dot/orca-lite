@@ -1,3 +1,4 @@
+import { githubCompatApi } from '../../../runtime/github-compat'
 import type { AppStoreGet, AppStoreSet } from '../../types'
 import type { GitHubSlice } from '../github-slice-contract'
 import type {
@@ -71,7 +72,7 @@ export const createCommentMutationActions = (
               },
               { timeoutMs: 30_000 }
             )
-          : await window.api.gh.addPRReviewCommentReply({
+          : await githubCompatApi.addPRReviewCommentReply({
               repoPath,
               repoId,
               prNumber,
@@ -188,7 +189,7 @@ export const createCommentMutationActions = (
                 },
                 { timeoutMs: 30_000 }
               )
-            : await window.api.gh.setPRCommentReaction({
+            : await githubCompatApi.setPRCommentReaction({
                 repoPath,
                 repoId,
                 reactionSubjectId,

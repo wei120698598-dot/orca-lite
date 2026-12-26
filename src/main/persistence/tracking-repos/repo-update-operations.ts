@@ -14,7 +14,7 @@ import { isGitHubAvatarOf } from '../../../shared/repository/appearance/repo-ico
 import { normalizeRepoWorkspaceCleanupPolicy } from '../../../shared/workspace-cleanup/workspace-cleanup-policy'
 import { normalizeWorktreeVisibilitySourcePreferences } from '../../../shared/worktree/visibility/visibility-sources'
 import type { GhAccountBinding } from '../../../shared/github/accounts/account-binding'
-import { invalidateGhAccountTokenCache } from '../../github/accounts/gh-account-token'
+import { invalidateGhAccountTokenCache } from '../../github-compat'
 import { sanitizeRepoUpdatesForPersistence } from './repo-sanitization'
 import { isFolderRepo } from '../../../shared/repository/repo-kind'
 import { findExtraFolderWorkspaceIds } from '../../workspaces/catalog/folder-workspace-meta-presence'

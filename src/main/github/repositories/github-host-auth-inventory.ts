@@ -2,7 +2,7 @@ import {
   ghExecFileAsync,
   type GhExecOptions
 } from '../../git/command-runner/hosted-cli/gh-exec-file'
-import { parseAuthStatus } from '../accounts/auth-diagnose'
+import { parseAuthStatus } from '../../github-compat'
 
 type NormalizedGitHubHost = {
   hostname: string

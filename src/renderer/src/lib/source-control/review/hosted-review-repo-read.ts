@@ -1,3 +1,4 @@
+import { githubCompatApi } from '../../../runtime/github-compat'
 import { callRuntimeRpc } from '@/runtime/rpc/calls/runtime-rpc-call'
 import { hostedReviewRepoOwnerTarget } from '@/store/slices/hosted-review/hosted-review-cache-state'
 import { getRepoExecutionHostId } from '../../../../../shared/execution-host/execution-host'
@@ -23,7 +24,7 @@ export function readHostedReviewForRepo(
         { repo: repo.id, ...args },
         { timeoutMs: 30_000 }
       )
-    : window.api.hostedReview.forBranch({
+    : githubCompatApi.forBranch({
         ...args,
         repoOwnerExecutionHostId: getRepoExecutionHostId(repo)
       })

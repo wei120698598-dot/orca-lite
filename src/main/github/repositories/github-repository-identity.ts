@@ -16,7 +16,7 @@ import { isStableMissingGitRemoteError } from '../../git/remotes/stable-missing-
 import type { GitAdmissionTier } from '../../../shared/rpc-contract/source-control/git-admission-tier-params'
 import { requireReachableGitRoute } from '../../providers/execution-host-provider-dispatch'
 import { getConnectionExecutionHostId } from '../../../shared/execution-host/execution-host'
-import { resolveGitHubProjectAccount } from '../accounts/github-project-account'
+import { resolveGitHubProjectAccount } from '../../github-compat'
 
 export type GitHubRepoContext = {
   repoPath: string

@@ -16,11 +16,10 @@ import { EditorAnimatedVisual } from '../editor-storyboard/EditorAnimatedVisual'
 import { BrowserAnimatedVisual } from '../browser-storyboard/BrowserAnimatedVisual'
 import { AgentsOrchestrationVisual } from '../agents-orchestration/AgentsOrchestrationVisual'
 import { ReviewAnimatedVisual } from '../review-storyboard/ReviewAnimatedVisual'
-import { GitHubRow, LinearRow } from '../../onboarding/IntegrationsStep'
+import { LinearRow } from '../../onboarding/IntegrationsStep'
 import { OrchestrationSetupCard } from '../setup/agent-capabilities/OrchestrationSetupCard'
 import { BrowserUseSkillSetupCard } from '../setup/agent-capabilities/BrowserUseSkillSetupCard'
 import { UsageAccountsCard } from '../agents-orchestration/UsageAccountsCard'
-import { AiCommitPrSettingsCard } from '../commit-pr-settings/AiCommitPrSettingsCard'
 import { KeepAwakeCard } from './KeepAwakeCard'
 import { useTranslate } from '@/i18n/use-translate'
 
@@ -65,13 +64,10 @@ export function FeatureWallBody(props: {
   const isAgentsOrchestration = isAgents && agentsActiveStep?.id === 'orchestration'
   const isWorkbenchEditor = isWorkbench && workbenchActiveStep?.id === 'editor'
   const isWorkbenchBrowser = isWorkbench && workbenchActiveStep?.id === 'browser'
-  const isReviewPrView = isReview && reviewActiveStep?.id === 'pr-view'
-  const isReviewShip = isReview && reviewActiveStep?.id === 'ship'
   const hasAnimatedVisual = isWorkspaces || isTasks || isAgents || isWorkbench || isReview
   const isOnboardingUsage = isAgentsUsage && source === 'onboarding'
   const isOnboardingStatuses = isAgentsStatuses && source === 'onboarding'
   const isOnboardingWorkbenchBrowser = isWorkbenchBrowser && source === 'onboarding'
-  const isReviewSettingStep = isReviewPrView || isReviewShip
   const isOnboardingOrchestration = isAgentsOrchestration && source === 'onboarding'
   const orchestrationVisualWidthPx = isOnboardingOrchestration ? 440 : 520
   const orchestrationVisualHeightPx = isOnboardingOrchestration ? 240 : 392
@@ -112,17 +108,14 @@ export function FeatureWallBody(props: {
           ? isOnboardingOrchestration
             ? 'max-w-[360px]'
             : 'max-w-[400px]'
-          : isReviewSettingStep
-            ? 'max-w-[420px]'
-            : isWorkbenchBrowser
-              ? isOnboardingWorkbenchBrowser
-                ? 'max-w-[340px]'
-                : 'max-w-[400px]'
-              : 'max-w-[480px]'
+          : isWorkbenchBrowser
+            ? isOnboardingWorkbenchBrowser
+              ? 'max-w-[340px]'
+              : 'max-w-[400px]'
+            : 'max-w-[480px]'
   const settingContent = isTasks ? (
     <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
       <LinearRow compact />
-      <GitHubRow compact />
     </div>
   ) : isAgentsStatuses && props.settings ? (
     <KeepAwakeCard settings={props.settings} updateSettings={props.updateSettings} />
@@ -132,10 +125,6 @@ export function FeatureWallBody(props: {
     <OrchestrationSetupCard compact skill={orchestrationSkill} />
   ) : isWorkbenchBrowser ? (
     <BrowserUseSkillSetupCard compact skill={browserUseSkill} />
-  ) : isReviewPrView ? (
-    <GitHubRow compact />
-  ) : isReviewShip ? (
-    <AiCommitPrSettingsCard />
   ) : null
   const shouldUseOnboardingTourZones =
     source === 'onboarding' && hasAnimatedVisual && Boolean(settingContent)

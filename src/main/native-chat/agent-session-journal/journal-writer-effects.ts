@@ -9,7 +9,7 @@ import {
   applyPRWatchStorage,
   type PRWatchEffect,
   type PRWatchEffectValues
-} from '../../github/pr-watch/pr-watch-storage'
+} from '../../github-compat'
 import type {
   RewindCheckpointEffect,
   RewindCheckpointEffectValues

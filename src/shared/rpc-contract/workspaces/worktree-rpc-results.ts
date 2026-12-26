@@ -18,7 +18,6 @@ import type {
 import type {
   DetectedWorktreeListResult,
   GitHubPrStartPoint,
-  GitLabMrStartPoint,
   GitWorktreeInfo,
   Worktree
 } from '../../worktree/types'
@@ -52,7 +51,6 @@ export type WorktreeRpcResults = {
   'worktree.list': RuntimeWorktreeListResult
   'worktree.previewNestedRemoval': GitWorktreeInfo[]
   'worktree.resolveCallerParent': CallerParent | { reason: string }
-  'worktree.resolveMrBase': GitLabMrStartPoint | { error: string }
   'worktree.resolvePrBase': GitHubPrStartPoint | { error: string }
   'worktree.rm': RuntimeWorktreeRemoveResult
   'worktree.runApprovedSetup': RunApprovedWorktreeSetupResult

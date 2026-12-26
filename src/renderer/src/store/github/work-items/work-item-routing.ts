@@ -1,3 +1,4 @@
+import { githubCompatApi } from '../../../runtime/github-compat'
 import { getGitHubRepoLookupIndex } from '../repositories/github-repo-lookup-index'
 import { githubTaskBinding } from '@/lib/work-items/github/github-task-observation'
 import type { AppState } from '../../types'
@@ -248,7 +249,7 @@ export function listGitHubWorkItemsForRepo(
       { timeoutMs: 30_000, signal }
     )
   }
-  return window.api.gh.listWorkItems({
+  return githubCompatApi.listWorkItems({
     repoPath: context.repoPath,
     repoId: context.repoId,
     ...args
@@ -270,7 +271,7 @@ export function countGitHubWorkItemsForRepo(
       { timeoutMs: 30_000 }
     )
   }
-  return window.api.gh.countWorkItems({
+  return githubCompatApi.countWorkItems({
     repoPath: context.repoPath,
     repoId: context.repoId,
     ...args

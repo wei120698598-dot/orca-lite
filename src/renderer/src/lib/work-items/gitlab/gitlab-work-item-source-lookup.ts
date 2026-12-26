@@ -1,6 +1,5 @@
 import type { GitLabPagedResult, GitLabWorkItem } from '../../../../../shared/gitlab/gitlab-types'
 import type { TaskSourceContext } from '../../../../../shared/work-items/task-source-context'
-import { gitLabApiFor } from '@/runtime/repository-gitlab/gitlab-owner-api'
 
 type GitLabSourceLookupArgs = {
   repoPath: string
@@ -30,14 +29,20 @@ function withRendererRepoId(item: Omit<GitLabWorkItem, 'repoId'> | GitLabWorkIte
 export async function lookupGitLabWorkItemByPathForSource(
   args: GitLabWorkItemByPathLookupArgs
 ): Promise<GitLabWorkItem | null> {
-  const item = await gitLabApiFor(args).workItemByPath(args)
+  const item = null
   return item ? withRendererRepoId(item, args.repoId) : null
 }
 
 export async function listGitLabWorkItemsForSource(
   args: GitLabWorkItemListLookupArgs
 ): Promise<GitLabPagedResult<GitLabWorkItem>> {
-  const result = await gitLabApiFor(args).listWorkItems(args)
+  const result: GitLabPagedResult<GitLabWorkItem> = {
+    items: [],
+    page: 1,
+    perPage: 0,
+    totalCount: 0,
+    totalPages: 0
+  }
   return {
     ...result,
     items: result.items.map((item) => withRendererRepoId(item, args.repoId))

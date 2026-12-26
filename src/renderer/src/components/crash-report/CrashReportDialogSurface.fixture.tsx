@@ -1,3 +1,4 @@
+import { githubCompatApi } from '../../runtime/github-compat'
 import { defineFixture } from '../../component-fixtures/component-fixture'
 import type { CrashReportRecord } from '../../../../shared/crash-reporting/crash-reporting'
 import { CrashReportDialogSurface } from './CrashReportDialogSurface'
@@ -23,7 +24,7 @@ function dialogFixture(report: CrashReportRecord) {
   return defineFixture({
     width: 640,
     setup: () => {
-      Object.assign(window.api.gh, { viewer: () => Promise.resolve(null) })
+      Object.assign(githubCompatApi, { viewer: () => Promise.resolve(null) })
     },
     render: () => (
       <div className="h-[520px] bg-background">

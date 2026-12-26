@@ -2,10 +2,7 @@ import { getRepoExecutionHostId } from '../../../shared/execution-host/execution
 import { getProjectIdForProviderIdentity } from '../../../shared/project/host-setup/project-host-setup-projection'
 import type { Repo } from '../../../shared/repository/repo-types'
 import { githubAvatarIcon, githubAvatarSlug } from '../../../shared/repository/appearance/repo-icon'
-import {
-  probeRepoUpstream,
-  type RepoUpstreamProbe
-} from '../../github/client/fetch/repo-slug-upstream'
+import { probeRepoUpstream, type RepoUpstreamProbe } from '../../github-compat'
 import { GhExecutableAbsenceBatch } from '../../git/command-runner/hosted-cli/gh-executable-absence-batch'
 import type { RuntimeStore } from '../construction/runtime-store-contract'
 import { canProbeRepositoryMetadata } from './repository-fork-backfill-candidate'

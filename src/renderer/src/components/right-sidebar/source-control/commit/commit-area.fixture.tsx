@@ -4,7 +4,6 @@ import { resolveCommitAreaPrimaryAction } from '@/lib/source-control/actions/sou
 import type { PrimaryActionInputs } from '@/lib/source-control/actions/source-control-primary-action-types'
 import { resolveDropdownItems } from '../panel/source-control-dropdown-items'
 import { resolveRemoteActionError } from '../sync/remote-refresh'
-import { resolveBlockedCreateReviewNoticeMessage } from '../review/source-control-create-review-blocked-action'
 import type { GitUpstreamStatus } from '../../../../../../shared/git/status/git-status-types'
 
 function PublishState({
@@ -151,11 +150,6 @@ function CreatePrBlockedState({ upstreamStatus }: { upstreamStatus: GitUpstreamS
     hostedReviewCreation,
     branchCommitsAhead: 1
   } satisfies PrimaryActionInputs
-  const message = resolveBlockedCreateReviewNoticeMessage(
-    hostedReviewCreation,
-    undefined,
-    upstreamStatus
-  )
   return (
     <CommitArea
       worktreeId="fixture-workspace"
@@ -165,7 +159,6 @@ function CreatePrBlockedState({ upstreamStatus }: { upstreamStatus: GitUpstreamS
       commitFailureRecoveryPrompt={null}
       pushRecovery={null}
       remoteActionError={null}
-      createPrIntentNotice={message ? { tone: 'destructive', message } : null}
       isCommitting={false}
       isFixingCommitFailureWithAI={false}
       isFixingPushFailureWithAI={false}

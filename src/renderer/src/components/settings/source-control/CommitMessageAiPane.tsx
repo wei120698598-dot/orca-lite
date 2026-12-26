@@ -27,11 +27,7 @@ import { matchesSettingsSearch, type SettingsSearchEntry } from '../search/setti
 import { searchKeywords } from '../search/settings-search-keywords'
 import { getSettingOwnershipSummary } from '../page/setting-ownership'
 import { useTranslate } from '@/i18n/use-translate'
-import { HostedReviewCreationDefaults } from './HostedReviewCreationDefaults'
-import {
-  getHostedReviewCreationDefaultsSearchEntry,
-  getShowSourceControlAiActionsSearchEntry
-} from './commit-message-ai-search'
+import { getShowSourceControlAiActionsSearchEntry } from './commit-message-ai-search'
 
 type CommitMessageAiPaneProps = {
   settings: GlobalSettings
@@ -92,18 +88,6 @@ export function CommitMessageAiPane({
 
   const onCustomCommandChange = (value: string): void => {
     writeImmediateConfig({ customAgentCommand: value })
-  }
-
-  const onPrDefaultChange = (
-    key: keyof NonNullable<SourceControlAiSettings['prCreationDefaults']>,
-    value: boolean
-  ): void => {
-    writeImmediateConfig((current) => ({
-      prCreationDefaults: {
-        ...current.prCreationDefaults,
-        [key]: value
-      }
-    }))
   }
 
   const sections: React.ReactNode[] = []
@@ -209,20 +193,6 @@ export function CommitMessageAiPane({
           onChange={onCustomCommandChange}
         />
       </SearchableSetting>
-    )
-  }
-
-  if (
-    config.enabled &&
-    matchesSettingsSearch(searchQuery, getHostedReviewCreationDefaultsSearchEntry())
-  ) {
-    const prDefaults = config.prCreationDefaults ?? {}
-    sections.push(
-      <HostedReviewCreationDefaults
-        key="pr-creation-defaults"
-        prDefaults={prDefaults}
-        onPrDefaultChange={onPrDefaultChange}
-      />
     )
   }
 

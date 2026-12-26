@@ -1,3 +1,4 @@
+import { githubCompatApi } from '../../../runtime/github-compat'
 import type { HookCheckResult } from '../../../../../shared/rpc-contract/repo-rpc-results'
 import type { ComposerGroups } from '../composer-groups'
 import { useEffect, useCallback, useRef } from 'react'
@@ -230,9 +231,10 @@ export function useComposerProviderRuntimeSync(
       target.kind === 'environment'
         ? callRuntimeRpc(target, 'github.repoSlug', { repo: repoId }, { timeoutMs: 30_000 })
         : // Opening the composer is not a user act on the repo's WSL distro.
-          window.api.gh.repoSlug({ repoPath: selectedRepoPath, repoId })
+          githubCompatApi.repoSlug({ repoPath: selectedRepoPath, repoId })
     void slugRequest
-      .then((result) => {
+      // oxlint-disable-next-line typescript/no-explicit-any
+      .then((result: any) => {
         if (cancelled) {
           return
         }

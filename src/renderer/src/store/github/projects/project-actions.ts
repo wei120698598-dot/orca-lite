@@ -1,3 +1,4 @@
+import { githubCompatApi } from '../../../runtime/github-compat'
 import { translate } from '@/i18n/i18n'
 import type { AppStoreGet, AppStoreSet } from '../../types'
 import type { GitHubSlice } from '../github-slice-contract'
@@ -73,7 +74,7 @@ export const createProjectActions = (
         const envelope =
           target.kind === 'environment'
             ? await callRuntimeRpc(target, 'github.project.viewTable', args, { timeoutMs: 60_000 })
-            : await window.api.gh.getProjectViewTable(args)
+            : await githubCompatApi.getProjectViewTable(args)
         if (envelope.ok) {
           // Board rows are partial and unversioned: they can only ask task records to verify.
           get().githubTaskCache.observeProject(envelope.data, target)

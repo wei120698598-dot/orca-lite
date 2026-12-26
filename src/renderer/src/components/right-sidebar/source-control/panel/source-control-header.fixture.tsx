@@ -8,7 +8,6 @@ import type { SourceControlViewMode } from '../../../../../../shared/ui-chrome/u
 import { getWorktreeGitIdentityDisplay } from '../../../../../../shared/worktree/row-display/git-identity-display'
 import { defineFixture } from '../../../../component-fixtures/component-fixture'
 import { BranchPicker } from '../branches/BranchPicker'
-import type { PrimaryAction } from '@/lib/source-control/actions/source-control-primary-action-types'
 import { GitGraphOpenButton } from '../sync/git-graph-open-button'
 import { SourceControlChangeScopeBar } from './change-scope-bar'
 import { ALL_CHANGES_SCOPE, type SourceControlChangeScope } from './change-scope'
@@ -60,15 +59,6 @@ const COMMIT = {
   message: 'Move settings sections into tabs',
   author: 'Sam Rivera',
   timestamp: 1_763_000_000_000
-}
-
-function createPrAction(disabled: boolean): PrimaryAction {
-  return {
-    kind: 'create_pr',
-    label: 'Create PR',
-    title: disabled ? 'Push this branch before creating a PR' : 'Create a pull request',
-    disabled
-  }
 }
 
 function summaryFor(scenario: Scenario): GitBranchCompareSummary {
@@ -176,15 +166,7 @@ function Panel(scenario: Scenario) {
           ) : undefined
         }
         headDisplay={headDisplay}
-        visibleCreatePrHeaderAction={
-          review === 'create'
-            ? createPrAction(false)
-            : review === 'disabled' || review === 'creating'
-              ? createPrAction(true)
-              : null
-        }
         hostedReview={hostedReviewFor(review)}
-        onCreatePrHeaderClick={() => {}}
         onOpenHostedReviewInChecks={() => {}}
         suppressedGitHubPRNumber={review === 'unlinked' ? 812 : null}
         onRelinkSuppressedGitHubPR={() => {}}

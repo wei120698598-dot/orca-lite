@@ -1,7 +1,5 @@
 import type { Repo } from '../../../../shared/repository/repo-types'
 import type { RuntimeStore } from '../../construction/runtime-store-contract'
-import type { RuntimeGitHubWorktreeBaseArgs } from '../../integrations/github/runtime-github-worktree-base'
-import type { RuntimeGitLabWorktreeBaseArgs } from '../../integrations/gitlab/runtime-gitlab-worktree-base'
 
 export type RuntimeWorktreeReviewBaseHost = {
   getStore(): RuntimeStore | null
@@ -9,24 +7,9 @@ export type RuntimeWorktreeReviewBaseHost = {
 }
 
 export class RuntimeWorktreeReviewBase {
-  constructor(private readonly host: RuntimeWorktreeReviewBaseHost) {}
+  constructor(_host: RuntimeWorktreeReviewBaseHost) {}
 
-  async resolveForPullRequest(args: RuntimeGitHubWorktreeBaseArgs) {
-    const { resolveRuntimeGitHubWorktreeBase } =
-      await import('../../integrations/github/runtime-github-worktree-base')
-    return resolveRuntimeGitHubWorktreeBase(args, this.deps())
-  }
-
-  async resolveForMergeRequest(args: RuntimeGitLabWorktreeBaseArgs) {
-    const { resolveRuntimeGitLabWorktreeBase } =
-      await import('../../integrations/gitlab/runtime-gitlab-worktree-base')
-    return resolveRuntimeGitLabWorktreeBase(args, this.deps())
-  }
-
-  private deps() {
-    return {
-      store: this.host.getStore(),
-      resolveRepo: (selector: string) => this.host.resolveRepoSelector(selector)
-    }
+  resolveForPullRequest(_args: unknown): Promise<{ error: string }> {
+    return Promise.resolve({ error: 'GitHub is not supported in Orca Lite' })
   }
 }

@@ -9,7 +9,6 @@ import type { RepoHostTarget } from '../../../shared/repository/repo-host-identi
 import { getStoredRepoExecutionHostId } from '../execution-host/repo-execution-host'
 import { probeGitRemoteIdentity } from './repo-git-remote-identity'
 import { getAutomaticGitHubIconRefresh } from './github-icon-refresh'
-import { withGlabWebOrigin } from '../../gitlab/projects/glab-remote-web-origin'
 import { getProjectRuntimeReadGitOptions } from '../execution-host/project-runtime-git-options'
 import { isLocalGitRuntimeRouterInstalled } from '../../git/command-runner/host-routing/local-git-runtime-route'
 import type { ProjectRuntimeResolutionStore } from '../execution-host/local-project-runtime-resolution'
@@ -158,10 +157,7 @@ async function enrichRepoGitRemoteIdentity(store: RepoIdentityStore, repo: Repo)
       ...(isLocalGitRuntimeRouterInstalled() ? { admissionTier: 'background' as const } : {}),
       ...git
     })
-    const identity =
-      result.status === 'resolved'
-        ? await withGlabWebOrigin(result.identity, repo.gitRemoteIdentity, git)
-        : null
+    const identity = result.status === 'resolved' ? result.identity : null
     // Aborted probes resolve as unavailable; prevent retired probes from re-seeding deadlines.
     if (controller.signal.aborted) {
       return false

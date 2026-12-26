@@ -50,12 +50,6 @@ function recognizeGitRemote(canonicalKey: string | undefined): RecognizedRemote 
   const slug = trimmed.slice(slashIdx + 1)
   const url = host.includes('.') ? `https://${trimmed}` : null
 
-  if (host === 'github.com' || host.endsWith('.github.com')) {
-    return { providerLabel: 'GitHub', repoSlug: slug, url }
-  }
-  if (host === 'gitlab.com' || host.includes('gitlab')) {
-    return { providerLabel: 'GitLab', repoSlug: slug, url }
-  }
   if (host === 'bitbucket.org' || host.includes('bitbucket')) {
     return { providerLabel: 'Bitbucket', repoSlug: slug, url }
   }

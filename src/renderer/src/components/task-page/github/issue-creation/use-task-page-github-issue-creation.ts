@@ -1,3 +1,4 @@
+import { githubCompatApi } from '../../../../runtime/github-compat'
 import type { TaskPageGroups } from '../../task-page-groups'
 import { useCallback } from 'react'
 import { callRuntimeRpc } from '@/runtime/rpc/calls/runtime-rpc-call'
@@ -71,7 +72,7 @@ export function useTaskPageGitHubIssueCreation(
               timeoutMs: 65_000
             }
           )
-        : window.api.gh.createIssue({
+        : githubCompatApi.createIssue({
             repoPath: newIssueTargetRepo.path,
             repoId: newIssueTargetRepo.id,
             sourceContext: newIssueSourceContext,
@@ -163,7 +164,7 @@ export function useTaskPageGitHubIssueCreation(
               timeoutMs: 30_000
             }
           )
-        : window.api.gh.workItem({
+        : githubCompatApi.workItem({
             repoPath: newIssueTargetRepo.path,
             repoId: newIssueTargetRepo.id,
             sourceContext: newIssueSourceContext,
@@ -172,7 +173,8 @@ export function useTaskPageGitHubIssueCreation(
             wakeWslDistro: true
           })
       void fullIssuePromise
-        .then((full) => {
+        // oxlint-disable-next-line typescript/no-explicit-any
+        .then((full: any) => {
           const state = useAppStore.getState()
           if (
             full &&

@@ -1,3 +1,4 @@
+import { githubCompatApi } from '../../../runtime/github-compat'
 import type { StoreApi } from 'zustand'
 import type { AppState } from '../../types'
 
@@ -17,7 +18,7 @@ export function persistGitHubCacheChanges(
     timer ??= setTimeout(() => {
       timer = null
       const { prCache, issueCache } = store.getState()
-      window.api.cache.setGitHub({ cache: { pr: prCache, issue: issueCache } })
+      githubCompatApi.setGitHub({ cache: { pr: prCache, issue: issueCache } })
     }, SAVE_WINDOW_MS)
   }
   store.subscribe((state, previous) => {

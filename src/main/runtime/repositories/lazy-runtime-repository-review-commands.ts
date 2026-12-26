@@ -4,7 +4,6 @@ import type { WorkspaceHookOwner } from '../../../shared/workspace-setup/hooks/w
 import type { SetupHooksCreateSource } from '../../../shared/worktree/setup-hooks-create-source'
 import type { RuntimeRepoSelector } from '../workspaces/catalog/runtime-repo-selector'
 import type { RuntimeHostedReviewCommands } from '../integrations/reviews/runtime-hosted-review-commands'
-import type { RuntimeGitHubRepositoryQueryCommands } from '../integrations/github/runtime-github-repository-query-commands'
 import type { RuntimeRepositoryHooksCommands } from './runtime-repository-hooks-commands'
 import type { RuntimeRepositoryIssueCommand } from './runtime-repository-issue-command'
 
@@ -18,26 +17,7 @@ export type HostedReviewCommandName =
   | 'createHostedReview'
   | 'createStackedHostedReview'
 
-export type GitHubRepositoryQueryCommandName =
-  | 'listRepoWorkItems'
-  | 'listRepoWorkItemsBatch'
-  | 'listRepoIssues'
-  | 'getRepoWorkItem'
-  | 'getRepoWorkItemByOwnerRepo'
-  | 'getRepoWorkItemDetails'
-  | 'countRepoWorkItems'
-  | 'getRepoIssueSource'
-  | 'listRepoLabels'
-  | 'listRepoAssignableUsers'
-  | 'getGitHubRateLimit'
-  | 'listGitHubBindableAccounts'
-  | 'validateGitHubAccountBinding'
-
 export type RuntimeHostedReviewSurface = Pick<RuntimeHostedReviewCommands, HostedReviewCommandName>
-export type RuntimeGitHubRepositoryQuerySurface = Pick<
-  RuntimeGitHubRepositoryQueryCommands,
-  GitHubRepositoryQueryCommandName
->
 export type RuntimeRepositoryHooksSurface = Pick<
   RuntimeRepositoryHooksCommands,
   'getRepoHooks' | 'checkRepoHooks' | 'inspectRepoSetupScriptImports'
@@ -90,66 +70,6 @@ export class LazyRuntimeHostedReviewCommands implements RuntimeHostedReviewSurfa
   createStackedHostedReview: RuntimeHostedReviewSurface['createStackedHostedReview'] = async (
     ...args
   ) => (await this.load()).createStackedHostedReview(...args)
-}
-
-export class LazyRuntimeGitHubRepositoryQueryCommands implements RuntimeGitHubRepositoryQuerySurface {
-  private instancePromise: Promise<RuntimeGitHubRepositoryQueryCommands> | null = null
-
-  constructor(
-    private readonly deps: ConstructorParameters<typeof RuntimeGitHubRepositoryQueryCommands>[0]
-  ) {}
-
-  private load(): Promise<RuntimeGitHubRepositoryQueryCommands> {
-    return (this.instancePromise ??=
-      import('../integrations/github/runtime-github-repository-query-commands')
-        .then(({ RuntimeGitHubRepositoryQueryCommands: Ctor }) => new Ctor(this.deps))
-        .catch((error: unknown) => {
-          this.instancePromise = null
-          throw error
-        }))
-  }
-
-  listRepoWorkItems: RuntimeGitHubRepositoryQuerySurface['listRepoWorkItems'] = async (...args) =>
-    (await this.load()).listRepoWorkItems(...args)
-
-  listRepoWorkItemsBatch: RuntimeGitHubRepositoryQuerySurface['listRepoWorkItemsBatch'] = async (
-    ...args
-  ) => (await this.load()).listRepoWorkItemsBatch(...args)
-
-  listRepoIssues: RuntimeGitHubRepositoryQuerySurface['listRepoIssues'] = async (...args) =>
-    (await this.load()).listRepoIssues(...args)
-
-  getRepoWorkItem: RuntimeGitHubRepositoryQuerySurface['getRepoWorkItem'] = async (...args) =>
-    (await this.load()).getRepoWorkItem(...args)
-
-  getRepoWorkItemByOwnerRepo: RuntimeGitHubRepositoryQuerySurface['getRepoWorkItemByOwnerRepo'] =
-    async (...args) => (await this.load()).getRepoWorkItemByOwnerRepo(...args)
-
-  getRepoWorkItemDetails: RuntimeGitHubRepositoryQuerySurface['getRepoWorkItemDetails'] = async (
-    ...args
-  ) => (await this.load()).getRepoWorkItemDetails(...args)
-
-  countRepoWorkItems: RuntimeGitHubRepositoryQuerySurface['countRepoWorkItems'] = async (...args) =>
-    (await this.load()).countRepoWorkItems(...args)
-
-  getRepoIssueSource: RuntimeGitHubRepositoryQuerySurface['getRepoIssueSource'] = async (...args) =>
-    (await this.load()).getRepoIssueSource(...args)
-
-  listRepoLabels: RuntimeGitHubRepositoryQuerySurface['listRepoLabels'] = async (...args) =>
-    (await this.load()).listRepoLabels(...args)
-
-  listRepoAssignableUsers: RuntimeGitHubRepositoryQuerySurface['listRepoAssignableUsers'] = async (
-    ...args
-  ) => (await this.load()).listRepoAssignableUsers(...args)
-
-  getGitHubRateLimit: RuntimeGitHubRepositoryQuerySurface['getGitHubRateLimit'] = async (...args) =>
-    (await this.load()).getGitHubRateLimit(...args)
-
-  listGitHubBindableAccounts: RuntimeGitHubRepositoryQuerySurface['listGitHubBindableAccounts'] =
-    async (...args) => (await this.load()).listGitHubBindableAccounts(...args)
-
-  validateGitHubAccountBinding: RuntimeGitHubRepositoryQuerySurface['validateGitHubAccountBinding'] =
-    async (...args) => (await this.load()).validateGitHubAccountBinding(...args)
 }
 
 type LazyRepositoryHooksCommandsDeps<TRepo extends WorkspaceHookOwner> = {

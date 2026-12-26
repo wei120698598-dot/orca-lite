@@ -1,4 +1,4 @@
-import { holdPRRefreshForRemoteClient } from '../../../../github/pull-requests/refresh/pr-refresh-ease'
+import { holdPRRefreshForRemoteClient } from '../../../../github-compat'
 import {
   getRegisteredSshState,
   listRegisteredSshTargets

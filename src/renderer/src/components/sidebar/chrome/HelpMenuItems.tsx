@@ -2,7 +2,6 @@ import React from 'react'
 import {
   BookOpen,
   ExternalLink,
-  Github,
   Keyboard,
   Loader2,
   MessageSquareText,
@@ -29,7 +28,6 @@ import { appStoreActions } from '@/store/actions'
 
 const DOCS_URL = 'https://orca.dev/docs'
 const CHANGELOG_URL = 'https://orca.dev/changelog'
-const GITHUB_URL = 'https://github.com/stablyai/orca'
 const DISCORD_URL = 'https://discord.gg/fzjDKHxv8Q'
 const X_URL = 'https://x.com/orca_build'
 const NO_UPDATE_CHECK_MODIFIERS = {
@@ -85,11 +83,6 @@ export function HelpExternalMenuItems({
         icon={<ScrollText className="size-3.5" />}
       />
       {showInnerSeparator ? <DropdownMenuSeparator /> : null}
-      <ExternalMenuItem
-        label={t('auto.components.sidebar.SidebarSettingsHelpMenu.5687ab246a', 'GitHub')}
-        url={GITHUB_URL}
-        icon={<Github className="size-3.5" />}
-      />
       <ExternalMenuItem
         label={t('auto.components.sidebar.SidebarSettingsHelpMenu.eb9884e55b', 'Discord')}
         url={DISCORD_URL}

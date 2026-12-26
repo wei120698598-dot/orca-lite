@@ -8,42 +8,31 @@ import type { SourceControlConflictAbort } from '../sync/use-conflict-abort'
 import type { SourceControlRebaseContinue } from '../sync/use-rebase-continue'
 import type { SourceControlCommitFlows } from '../commit/use-commit-flows'
 import type { SourceControlActionModel } from './use-action-model'
-import type { SourceControlHostedReviewCreation } from './use-hosted-review-creation'
-import type { CreatePrIntentRunOptions } from './use-create-pr-intent-run'
-import type { HostedReviewCreationEligibility } from '../../../../../../shared/source-control/hosted-review/hosted-review-contracts'
 
 /** Share the in-flight guard across primary/dropdown/header actions and the commit shortcut. */
 export function useSourceControlActionDispatch({
-  createPrHeaderAction,
   handleAbortMerge,
   handleAbortRebase,
   handleCommit,
   handleContinueRebase,
-  handleCreatePullRequest,
   handleStageAllPrimary,
-  hostedReviewCreation,
   isCreatePrIntentInFlight,
   isCreatingPr,
   primaryAction,
   prGenerating,
   runCompoundCommitAction,
-  runCreatePrIntent,
   runRemoteAction
 }: {
-  createPrHeaderAction: SourceControlActionModel['createPrHeaderAction']
   handleAbortMerge: SourceControlConflictAbort['handleAbortMerge']
   handleAbortRebase: SourceControlConflictAbort['handleAbortRebase']
   handleContinueRebase: SourceControlRebaseContinue['handleContinueRebase']
   handleCommit: SourceControlCommitAction['handleCommit']
-  handleCreatePullRequest: SourceControlHostedReviewCreation['handleCreatePullRequest']
   handleStageAllPrimary: SourceControlFileListing['handleStageAllPrimary']
-  hostedReviewCreation: HostedReviewCreationEligibility | null | undefined
   isCreatePrIntentInFlight: boolean
   isCreatingPr: boolean
   primaryAction: SourceControlActionModel['primaryAction']
   prGenerating: boolean
   runCompoundCommitAction: SourceControlCommitFlows['runCompoundCommitAction']
-  runCreatePrIntent: (options?: CreatePrIntentRunOptions) => Promise<void>
   runRemoteAction: SourceControlCommitFlows['runRemoteAction']
 }) {
   const handleActionInvoke = useCallback(
@@ -70,18 +59,6 @@ export function useSourceControlActionDispatch({
         case 'continue_rebase':
           void handleContinueRebase()
           return
-        case 'create_pr':
-          // Unpushed commits only need a plain push, so push and then create instead of refusing.
-          // Never escalate to Force Push if the branch was rewritten after the menu rendered.
-          if (hostedReviewCreation?.blockedReason === 'needs_push') {
-            void runCreatePrIntent({ allowForcePush: false })
-            return
-          }
-          void handleCreatePullRequest()
-          return
-        case 'push_create_pr':
-          void runCreatePrIntent()
-          return
         case 'push':
         case 'force_push':
         case 'pull':
@@ -95,15 +72,12 @@ export function useSourceControlActionDispatch({
     },
     [
       handleCommit,
-      handleCreatePullRequest,
       handleAbortMerge,
       handleAbortRebase,
       handleContinueRebase,
-      hostedReviewCreation,
       isCreatingPr,
       isCreatePrIntentInFlight,
       prGenerating,
-      runCreatePrIntent,
       runCompoundCommitAction,
       runRemoteAction
     ]
@@ -123,18 +97,13 @@ export function useSourceControlActionDispatch({
       case 'pull':
       case 'sync':
       case 'publish':
-      case 'create_pr':
         handleActionInvoke(primaryAction.kind)
-        return
-      case 'create_pr_intent':
-        void runCreatePrIntent()
     }
   }, [
     handleActionInvoke,
     handleStageAllPrimary,
     primaryAction.kind,
-    primaryAction.requiresForceWithLease,
-    runCreatePrIntent
+    primaryAction.requiresForceWithLease
   ])
 
   const handleSourceControlKeyDown = useCallback(
@@ -144,22 +113,8 @@ export function useSourceControlActionDispatch({
     [handlePrimaryClick, primaryAction]
   )
 
-  const handleCreatePrHeaderClick = useCallback((): void => {
-    if (!createPrHeaderAction || createPrHeaderAction.disabled) {
-      return
-    }
-    if (createPrHeaderAction.kind === 'create_pr') {
-      void handleCreatePullRequest()
-      return
-    }
-    if (createPrHeaderAction.kind === 'create_pr_intent') {
-      void runCreatePrIntent()
-    }
-  }, [createPrHeaderAction, handleCreatePullRequest, runCreatePrIntent])
-
   return {
     handleActionInvoke,
-    handleCreatePrHeaderClick,
     handlePrimaryClick,
     handleSourceControlKeyDown
   }
