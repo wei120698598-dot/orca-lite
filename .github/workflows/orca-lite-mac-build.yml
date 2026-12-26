@@ -45,6 +45,9 @@ jobs:
         if: github.event_name == 'push' || inputs.arch == matrix.arch
         run: bash .github/scripts/install-desktop-dependencies.sh
 
+      - uses: ./.github/actions/install-mobile-dependencies
+        if: github.event_name == 'push' || inputs.arch == matrix.arch
+
       - name: Setup signing keychain
         if: github.event_name == 'push' || inputs.arch == matrix.arch
         env:
