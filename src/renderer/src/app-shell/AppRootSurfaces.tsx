@@ -10,14 +10,9 @@ import { CrashReportDialog } from '../components/crash-report/CrashReportDialog'
 import { MarkdownTemplatePicker } from '../components/editor/markdown/documents/MarkdownTemplatePicker'
 import RecentTabSwitcher from '../components/tab-bar/recent-switcher/RecentTabSwitcher'
 import { SkillFreshnessUpdateDialogHost } from '../components/skills/freshness/SkillFreshnessUpdateDialogHost'
-import {
-  SecondaryStarNagRunObserver,
-  StarNagAgentValueMomentObserver
-} from '../components/star-nag/StarNagAgentValueMomentObserver'
 import { McpStaleTerminalsStartupOffer } from '../components/settings/mcp-servers/McpStaleTerminalsStartupOffer'
 import { LanguagePackDiscoveryHost } from '../components/languages/LanguagePackDiscoveryHost'
 import { PluginInstallTrustDialogHost } from '../components/plugins/dialogs/PluginInstallTrustDialogHost'
-import { TelemetryFirstLaunchSurface } from '../components/onboarding/telemetry/TelemetryFirstLaunchSurface'
 import { ZoomOverlay } from './chrome/ZoomOverlay'
 import { HistorySwipeIndicator } from './chrome/HistorySwipeIndicator'
 import { WindowDropHighlightOverlay } from './chrome/WindowDropHighlightOverlay'
@@ -29,11 +24,7 @@ import { AgentCliUpdateFailedDialogHost } from '../components/agent-cli-update/A
 import { AgentHookNotices } from '../components/agent-hooks/AgentHookNotices'
 import { OrcaYamlTrustDialogHost } from '../components/sidebar/workspace-creation/hook-trust/OrcaYamlTrustDialogHost'
 import { MacosUpdateRequirementHost } from '../components/macos-update-requirement/MacosUpdateRequirementHost'
-import { shouldRenderPetOverlay } from '../components/pet/pet-overlay-visibility'
-import {
-  isSecondaryAppWindow,
-  useWindowSupportsStatusBar
-} from '@/lib/workspace/ownership/window-ownership-client'
+import { useWindowSupportsStatusBar } from '@/lib/workspace/ownership/window-ownership-client'
 import { useAppStore } from '../store/index'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { shouldMountUpdateCardForStatus } from './root-surfaces/update-notification-visibility'
@@ -66,13 +57,11 @@ import {
   NodeDistMirrorDialog,
   NonGitFolderDialog,
   OnboardingFlow,
-  PetSurface,
   PreservedBranchBatchReviewModal,
   ProjectAddedDialog,
   QuickOpen,
   RemoteServerUpdateDialog,
   SetupGuideModal,
-  SetupGuideTelemetryObserver,
   SshPassphraseDialog,
   StatusBar,
   WorkspaceCleanupDialog,
@@ -98,13 +87,10 @@ export const AppRootSurfaces = memo(function AppRootSurfaces({
   const shouldMountDictation = useAppStore(
     (s) => surfaceSettings.selectAppRootSurfaceVoiceEnabled(s) || s.dictationState !== 'idle'
   )
-  const petEnabled = useAppStore(surfaceSettings.selectAppRootSurfacePetEnabled)
-  const telemetryOptedIn = useAppStore(surfaceSettings.selectAppRootSurfaceTelemetryOptedIn)
   const statusBarVisible = useAppStoreKey('statusBarVisible')
   const supportsStatusBar = useWindowSupportsStatusBar()
   const persistedUIReady = useAppStoreKey('persistedUIReady')
   useWorkspaceDialogPreloads(persistedUIReady)
-  const petVisible = useAppStoreKey('petVisible')
   const shouldMountUpdateCard = useAppStoreKey('updateStatus', (updateStatus) =>
     shouldMountUpdateCardForStatus(updateStatus)
   )
@@ -253,24 +239,11 @@ export const AppRootSurfaces = memo(function AppRootSurfaces({
           </Suspense>
         </ModalBoundary>
       ) : null}
-      {persistedUIReady && !isSecondaryAppWindow() && (
-        <Suspense fallback={null}>
-          <SetupGuideTelemetryObserver />
-        </Suspense>
-      )}
       {activeContextualTourId !== null && (
         <Suspense fallback={null}>
           <ContextualTourOverlay />
         </Suspense>
       )}
-      {/* Wait for UI hydration so default visibility cannot flash a saved-hidden pet. */}
-      {shouldRenderPetOverlay({ persistedUIReady, petEnabled, petVisible }) ? (
-        <Suspense fallback={null}>
-          <OverlayBoundary boundaryId="overlay.pet" resetKey={petVisible}>
-            <PetSurface />
-          </OverlayBoundary>
-        </Suspense>
-      ) : null}
       <MacosUpdateRequirementHost />
       <AppNotificationCards
         activeView={activeView}
@@ -288,21 +261,12 @@ export const AppRootSurfaces = memo(function AppRootSurfaces({
         </LazyBackgroundService>
         <McpStaleTerminalsStartupOffer />
       </OverlayBoundary>
-      {isSecondaryAppWindow() ? (
-        <SecondaryStarNagRunObserver />
-      ) : (
-        <StarNagAgentValueMomentObserver />
-      )}
       <LanguagePackDiscoveryHost
         onboardingKnown={onboardingGate.onboarding !== null}
         onboardingVisible={onboardingGate.shouldRender}
       />
       <PluginInstallTrustDialogHost />
       <WslMoveTypingLockDialog />
-      {/* Mount once per session; the internal gate selects pre-telemetry users. */}
-      <OverlayBoundary boundaryId="overlay.telemetry-first-launch" resetKey={telemetryOptedIn}>
-        <TelemetryFirstLaunchSurface />
-      </OverlayBoundary>
       <OverlayBoundary boundaryId="overlay.zoom" resetKey={activeView}>
         <ZoomOverlay />
       </OverlayBoundary>

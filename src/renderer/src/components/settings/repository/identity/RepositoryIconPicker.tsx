@@ -13,9 +13,6 @@ import { useTranslate, type Translate } from '@/i18n/use-translate'
 
 function getRepositoryIconLabel(repoIcon: RepoIcon | null | undefined, t: Translate): string {
   if (repoIcon?.type === 'image') {
-    if (repoIcon.source === 'github') {
-      return t('auto.components.settings.RepositoryIconPicker.githubAvatar', 'GitHub avatar')
-    }
     return (
       repoIcon.label ??
       t('auto.components.settings.RepositoryIconPicker.customImage', 'Custom image')
@@ -104,9 +101,7 @@ export function RepositoryIconPicker({
         lettersPanel={<LettersPanel repo={repo} color={appearance.color} onSetIcon={setIcon} />}
         selectedLucideName={selectedLucideName}
         selectedEmoji={selectedEmoji}
-        loadingGitHub={actions.loadingGitHub}
         onSetIcon={setIcon}
-        onUseGitHubAvatar={() => void actions.applyGitHubAvatar()}
       />
     </div>
   )

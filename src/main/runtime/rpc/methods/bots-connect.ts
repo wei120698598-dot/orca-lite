@@ -23,6 +23,9 @@ import { requireTeamSharing } from './bots-caller-gates'
 import { withHostCloudClient } from './bots-slack'
 
 function assertConnectSourceAllowed(source: ConnectorConnectSource): void {
+  if (source === 'github' || source === 'linear') {
+    throw new InvalidArgumentError('Unsupported connector')
+  }
   if (source === 'slack') {
     requireTeamSharing()
   }

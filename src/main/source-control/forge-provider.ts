@@ -5,16 +5,7 @@ import type {
   HostedReviewInfo,
   HostedReviewProvider
 } from '../../shared/source-control/hosted-review/hosted-review-contracts'
-import { getGitHubPRLookupRateLimitBlock } from '../github/client/lookup/pr-lookup-rate-limit'
-import { getPRForBranchOutcome } from '../github/client/lookup/pr-for-branch-outcome'
-import { getRepoSlug } from '../github/client/fetch/repo-slug-upstream'
-import {
-  mapAzureDevOpsReview,
-  mapBitbucketReview,
-  mapGiteaReview,
-  mapGitHubReview,
-  mapGitLabReview
-} from './forge-review-mappers'
+import { mapAzureDevOpsReview, mapBitbucketReview, mapGiteaReview } from './forge-review-mappers'
 import { hostedReviewSshConnectionId } from './hosted-review-execution-host'
 import {
   hasHostedReviewLocalGitOptions,
@@ -70,126 +61,6 @@ function hostedReviewExecutionArgs(
     ? [{ localGitExecOptions: getHostedReviewLocalGitOptions(options) }]
     : []
 }
-
-const gitLabForgeProvider = {
-  id: 'gitlab',
-  supportsReviewCreation: true,
-  resolveRepository: async (context) => {
-    const { getProjectSlug } = await import('../gitlab/projects/gitlab-project-slug')
-    return getProjectSlug(
-      context.repoPath,
-      forgeConnectionId(context),
-      ...hostedReviewExecutionArgs(context)
-    )
-  },
-  async getReviewForBranch(input) {
-    // Preserve lookup failure as unavailable so callers retain last-known review state.
-    const { getMergeRequestForBranchOrThrow } =
-      await import('../gitlab/merge-requests/merge-request-lookup')
-    const mr = await getMergeRequestForBranchOrThrow(
-      input.repoPath,
-      input.branch,
-      input.linkedReviewNumber ?? null,
-      forgeConnectionId(input),
-      { ...input, currentHeadOid: input.currentHeadOid }
-    )
-    return mr ? mapGitLabReview(mr) : null
-  },
-  async getReviewByNumber(input) {
-    const { getMergeRequest } = await import('../gitlab/merge-requests/merge-request-lookup')
-    const mr = await getMergeRequest(
-      input.repoPath,
-      input.number,
-      forgeConnectionId(input),
-      ...hostedReviewExecutionArgs(input)
-    )
-    return mr ? mapGitLabReview(mr) : null
-  },
-  createReview: async (...args) =>
-    (await import('../gitlab/merge-requests/merge-request-creation')).createGitLabMergeRequest(
-      ...args
-    )
-} satisfies ForgeProvider
-
-// Upstream errors must not poison caches with authoritative no-review answers.
-function unwrapGitHubPRForBranchOutcome(
-  outcome: Awaited<ReturnType<typeof getPRForBranchOutcome>>
-): HostedReviewInfo | null {
-  if (outcome.kind === 'upstream-error') {
-    throw new Error(`GitHub PR lookup failed (${outcome.errorType}): ${outcome.message}`)
-  }
-  return outcome.kind === 'found' ? mapGitHubReview(outcome.pr) : null
-}
-
-/** Hosted lookups bypass the paced PR queue but share its rate-limit floor; throw on low budget to preserve cached answers (#11532). */
-async function assertGitHubReviewRateLimitBudget(
-  input: ForgeProviderRepositoryContext
-): Promise<void> {
-  const block = await getGitHubPRLookupRateLimitBlock(
-    input.repoPath,
-    forgeConnectionId(input),
-    getHostedReviewLocalGitOptions(input)
-  )
-  if (block) {
-    throw new Error(
-      `GitHub PR lookup failed (rate_limited): GitHub rate limit is low. Try again after ${new Date(
-        block.resetAt * 1000
-      ).toLocaleTimeString()}.`
-    )
-  }
-}
-
-const gitHubForgeProvider = {
-  id: 'github',
-  supportsReviewCreation: true,
-  // Authenticated GHES resolves as GitHub, preventing Gitea fallback (#8312).
-  resolveRepository: async (context) =>
-    getRepoSlug(
-      context.repoPath,
-      forgeConnectionId(context),
-      ...hostedReviewExecutionArgs(context)
-    ),
-  async getReviewForBranch(input) {
-    await assertGitHubReviewRateLimitBudget(input)
-    const fallbackReviewNumber =
-      input.linkedReviewNumber == null ? (input.fallbackReviewNumber ?? null) : null
-    const executionArgs = hostedReviewExecutionArgs(input)
-    const outcome = await getPRForBranchOutcome(
-      input.repoPath,
-      input.branch,
-      input.linkedReviewNumber ?? null,
-      forgeConnectionId(input),
-      fallbackReviewNumber,
-      {
-        ...executionArgs[0],
-        ...(input.userRefresh === true ? { userRefresh: true } : {}),
-        ...(fallbackReviewNumber !== null ? { acceptMergedFallbackPR: true } : {}),
-        currentHeadOid: input.currentHeadOid ?? null
-      }
-    )
-    return unwrapGitHubPRForBranchOutcome(outcome)
-  },
-  async getReviewByNumber(input) {
-    await assertGitHubReviewRateLimitBudget(input)
-    const executionArgs = hostedReviewExecutionArgs(input)
-    const outcome =
-      executionArgs.length > 0
-        ? await getPRForBranchOutcome(
-            input.repoPath,
-            '',
-            input.number,
-            forgeConnectionId(input),
-            null,
-            ...executionArgs
-          )
-        : await getPRForBranchOutcome(input.repoPath, '', input.number, forgeConnectionId(input))
-    return unwrapGitHubPRForBranchOutcome(outcome)
-  },
-  createReview: async (...args) =>
-    (await import('../github/client/create/create-github-pull-request')).createGitHubPullRequest(
-      ...args
-    )
-} satisfies ForgeProvider
 
 const bitbucketForgeProvider = {
   id: 'bitbucket',
@@ -298,9 +169,7 @@ const giteaForgeProvider = {
 } satisfies ForgeProvider
 
 // Preserve precedence when multiple providers can interpret a remote.
-export const FORGE_PROVIDERS = [
-  gitLabForgeProvider,
-  gitHubForgeProvider,
+export const FORGE_PROVIDERS: readonly ForgeProvider[] = [
   bitbucketForgeProvider,
   azureDevOpsForgeProvider,
   giteaForgeProvider

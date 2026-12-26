@@ -159,9 +159,9 @@ function LinkedAccountsSection({
   }
 
   const showDiscord = discordLinkAllowed || view.links.some((entry) => entry.source === 'discord')
-  const sources = showDiscord
-    ? CONNECTOR_LINK_SOURCES
-    : CONNECTOR_LINK_SOURCES.filter((source) => source !== 'discord')
+  const sources = CONNECTOR_LINK_SOURCES.filter(
+    (source) => source === 'slack' || (showDiscord && source === 'discord')
+  )
 
   return (
     <LinkedAccountsList

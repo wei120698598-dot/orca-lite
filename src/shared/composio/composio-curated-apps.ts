@@ -8,7 +8,6 @@ export const COMPOSIO_CURATED_APPS: readonly ComposioCuratedApp[] = [
   { slug: 'outlook', name: 'Outlook', line: 'Mail, calendar and contacts' },
   { slug: 'microsoft_teams', name: 'Teams', line: 'Chats, channels and meetings' },
   { slug: 'notion', name: 'Notion', line: 'Pages, databases and comments' },
-  { slug: 'jira', name: 'Jira', line: 'Issues, projects and sprints' },
   { slug: 'hubspot', name: 'HubSpot', line: 'Contacts, companies, deals and tickets' },
   { slug: 'salesforce', name: 'Salesforce', line: 'Accounts, leads and opportunities' },
   { slug: 'asana', name: 'Asana', line: 'Tasks, projects and comments' },

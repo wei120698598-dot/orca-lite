@@ -164,7 +164,7 @@ export function buildDefaultSettings(args: {
     prAutoRefresh: 'default',
     showTitlebarAppName: true,
     linuxTilingWindowMode: false,
-    showTasksButton: true,
+    showTasksButton: false,
     showAutomationsButton: true,
     artifactsEnabled: true,
     // New profiles only; stored profiles without the key load as false (normalizeLoadedGlobalSettings).

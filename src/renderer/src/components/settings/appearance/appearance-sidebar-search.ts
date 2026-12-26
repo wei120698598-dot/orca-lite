@@ -104,22 +104,6 @@ export const getShowPinnedWorktreesInGroupsEntry = createLocalizedCatalog(
 
 export const getSidebarEntries = createLocalizedCatalog((): SettingsSearchEntry[] => [
   {
-    title: translate('auto.components.settings.appearance.search.9bc701a4d1', 'Show Tasks button'),
-    description: translate(
-      'auto.components.settings.appearance.search.9a248333c7',
-      'Show the Tasks button at the top of the left sidebar.'
-    ),
-    keywords: searchKeywords([
-      ['auto.components.settings.appearance.search.0d5a74b606', 'tasks'],
-      ['auto.components.settings.appearance.search.5bff6a2ef0', 'sidebar'],
-      ['auto.components.settings.appearance.search.6cf5f54ce1', 'button'],
-      ['auto.components.settings.appearance.search.648eeada79', 'hide'],
-      ['auto.components.settings.appearance.search.ac79fe4a04', 'show'],
-      ['auto.components.settings.appearance.search.2ee4810f38', 'github'],
-      ['auto.components.settings.appearance.search.6b846424cc', 'linear']
-    ])
-  },
-  {
     title: translate(
       'auto.components.settings.appearance.search.7f5d534f81',
       'Show Automations button'

@@ -88,13 +88,7 @@ export function useWorktreeJumpPaletteController({
     createLookupGuard
   })
   const filter = useWorktreeJumpPaletteFilter({ ...storeState, ...localState })
-  // Showing only bots, task search is off: pending and debounced requests abort and no status shows.
-  const taskSearch = useWorktreeJumpPaletteTaskSearch({
-    ...storeState,
-    ...othersLocal,
-    ...filter,
-    visible: visible && !scoped
-  })
+  const taskSearch = useWorktreeJumpPaletteTaskSearch()
   const worktrees = useWorktreeJumpPaletteWorktrees({
     ...storeState,
     ...othersLocal,

@@ -21,17 +21,14 @@ import type { WorktreeRpcResults } from './workspaces/worktree-rpc-results'
  * What this version's host answers, checked against its handlers in rpc-result-type-parity.ts.
  * Nothing parses a reply, so an older host may still answer an older shape.
  */
-export type RpcResultByMethod = AccountRpcResults &
+export type HostRpcResultByMethod = AccountRpcResults &
   AgentSessionRpcResults &
   ArtifactRpcResults &
   BotRpcResults &
   BrowserRpcResults &
   FileRpcResults &
-  GitHubRpcResults &
   GitRpcResults &
   GoogleRpcResults &
-  JiraRpcResults &
-  LinearRpcResults &
   ProjectRpcResults &
   RepoRpcResults &
   SkillRpcResults &
@@ -39,3 +36,9 @@ export type RpcResultByMethod = AccountRpcResults &
   TerminalRpcResults &
   WorkspaceCleanupRpcResults &
   WorktreeRpcResults
+
+// Older remote hosts may still return tracker replies.
+export type RpcResultByMethod = HostRpcResultByMethod &
+  GitHubRpcResults &
+  JiraRpcResults &
+  LinearRpcResults

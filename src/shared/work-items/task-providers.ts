@@ -1,6 +1,6 @@
 export type TaskProvider = 'github' | 'gitlab' | 'linear' | 'jira'
 
-export const TASK_PROVIDERS: readonly TaskProvider[] = ['github', 'gitlab', 'linear', 'jira']
+export const TASK_PROVIDERS: readonly TaskProvider[] = []
 
 const TASK_PROVIDER_SET = new Set<TaskProvider>(TASK_PROVIDERS)
 
@@ -12,41 +12,14 @@ export function normalizeTaskProviderSettings(value: {
   visibleTaskProviders: unknown
   defaultTaskSource: unknown
 }): { visibleTaskProviders: TaskProvider[]; defaultTaskSource: TaskProvider } {
-  const visibleTaskProviders = normalizeVisibleTaskProviders(value.visibleTaskProviders)
-  const defaultTaskSource = isTaskProvider(value.defaultTaskSource)
-    ? value.defaultTaskSource
-    : resolveVisibleTaskProvider('github', visibleTaskProviders)
-
-  if (visibleTaskProviders.includes(defaultTaskSource)) {
-    return { visibleTaskProviders, defaultTaskSource }
-  }
-
-  // Repair older/drifted profiles whose saved default disappeared from the visible list.
   return {
-    defaultTaskSource,
-    visibleTaskProviders: TASK_PROVIDERS.filter(
-      (provider) => provider === defaultTaskSource || visibleTaskProviders.includes(provider)
-    )
+    visibleTaskProviders: [],
+    defaultTaskSource: value.defaultTaskSource === 'gitlab' ? 'gitlab' : 'github'
   }
 }
 
-export function normalizeVisibleTaskProviders(value: unknown): TaskProvider[] {
-  if (!Array.isArray(value)) {
-    return [...TASK_PROVIDERS]
-  }
-
-  const normalized: TaskProvider[] = []
-  for (const provider of value) {
-    if (!TASK_PROVIDER_SET.has(provider as TaskProvider)) {
-      continue
-    }
-    if (!normalized.includes(provider as TaskProvider)) {
-      normalized.push(provider as TaskProvider)
-    }
-  }
-
-  // Keep a selectable source after hydration or manual settings edits.
-  return normalized.length > 0 ? normalized : [...TASK_PROVIDERS]
+export function normalizeVisibleTaskProviders(_value: unknown): TaskProvider[] {
+  return []
 }
 
 export type TaskProviderAvailability = {
@@ -55,60 +28,23 @@ export type TaskProviderAvailability = {
 }
 
 export function filterAvailableTaskProviders(
-  visibleProviders: readonly TaskProvider[],
-  availability: TaskProviderAvailability
+  _visibleProviders: readonly TaskProvider[],
+  _availability: TaskProviderAvailability
 ): TaskProvider[] {
-  const available = visibleProviders.filter((provider) =>
-    isTaskProviderAvailable(provider, availability)
-  )
-
-  return available.length > 0 ? available : ['github']
+  return []
 }
 
 export function restoreAvailableDefaultTaskProvider(
-  visibleProviders: readonly TaskProvider[],
-  availability: TaskProviderAvailability,
-  preferredProvider: unknown
+  _visibleProviders: readonly TaskProvider[],
+  _availability: TaskProviderAvailability,
+  _preferredProvider: unknown
 ): TaskProvider[] {
-  const available = filterAvailableTaskProviders(visibleProviders, availability)
-
-  // Retain access to a saved default even when other providers become available.
-  if (
-    isTaskProvider(preferredProvider) &&
-    isTaskProviderAvailable(preferredProvider, availability) &&
-    !available.includes(preferredProvider)
-  ) {
-    return TASK_PROVIDERS.filter(
-      (provider) => provider === preferredProvider || available.includes(provider)
-    )
-  }
-
-  return available
-}
-
-function isTaskProviderAvailable(
-  provider: TaskProvider,
-  availability: TaskProviderAvailability
-): boolean {
-  if (provider === 'github') {
-    return true
-  }
-  if (provider === 'gitlab') {
-    return availability.gitlabInstalled
-  }
-  // Disconnected Jira must remain visible as its own first-time setup entry point.
-  if (provider === 'jira') {
-    return true
-  }
-  return availability.linearConnected
+  return []
 }
 
 export function resolveVisibleTaskProvider(
   preferred: TaskProvider | null | undefined,
   visibleProviders: readonly TaskProvider[]
 ): TaskProvider {
-  if (preferred && visibleProviders.includes(preferred)) {
-    return preferred
-  }
-  return visibleProviders[0] ?? 'github'
+  return preferred ?? visibleProviders[0] ?? 'github'
 }

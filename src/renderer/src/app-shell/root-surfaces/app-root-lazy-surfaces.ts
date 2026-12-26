@@ -60,11 +60,6 @@ export const ContextualTourOverlay = lazy(() =>
     default: module.ContextualTourOverlay
   }))
 )
-export const SetupGuideTelemetryObserver = lazy(() =>
-  import('../../components/setup-guide/SetupGuideTelemetryObserver').then((module) => ({
-    default: module.SetupGuideTelemetryObserver
-  }))
-)
 export const FloatingTerminalPanel = lazy(
   withTerminalWebglPrime(() =>
     import('../../components/floating-terminal/FloatingTerminalPanel').then((module) => ({
@@ -72,8 +67,6 @@ export const FloatingTerminalPanel = lazy(
     }))
   )
 )
-// Load the pet asset/overlay only when enabled.
-export const PetSurface = lazy(() => import('../../components/pet/PetSurface'))
 // Avoid fetching onboarding assets for users past first launch.
 export const OnboardingFlow = lazy(() => import('../../components/onboarding/OnboardingFlow'))
 // Headless toast driver over async-loaded restart offers.

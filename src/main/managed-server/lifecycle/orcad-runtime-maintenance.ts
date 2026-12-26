@@ -4,8 +4,6 @@ import type {
   OrcadManagedDeployResult,
   OrcadManagedPastLiveTerminals
 } from '../../../shared/remote-runtime/orcad-lifecycle/orcad-managed-runtime'
-import { track } from '../../telemetry/client'
-import { observeManagedUpdatePromise } from '../../telemetry/remote-outcome-rollup'
 
 import { materializeOrcadArtifact } from '../../orcad/artifact-slots/orcad-artifact-materializer'
 import { holdWslForSshUpgrade } from '../../wsl/execution/wsl-ssh-upgrade-hold'
@@ -82,9 +80,7 @@ export async function updateManagedOrcadEnvironment(
     }
     return result
   })
-  return observeManagedUpdatePromise(run, args.signal, (p) =>
-    track('remote_server_update_result', p)
-  )
+  return run
 }
 
 export async function runManagedOrcadUpdate(

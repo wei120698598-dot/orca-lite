@@ -19,40 +19,6 @@ export const INTEGRATION_SETTING_TARGET_IDS = {
 
 export const getIntegrationsPaneSearchEntries = createLocalizedCatalog(() => [
   {
-    targetSectionId: INTEGRATION_SETTING_TARGET_IDS.github,
-    title: translate(
-      'auto.components.settings.integrations.search.a17a94d0b0',
-      'GitHub integration'
-    ),
-    description: translate(
-      'auto.components.settings.integrations.search.7166b9090c',
-      'GitHub authentication via the gh CLI.'
-    ),
-    keywords: searchKeywords([
-      ['auto.components.settings.integrations.search.b79c21bd42', 'github'],
-      ['auto.components.settings.integrations.search.41ccade05c', 'gh'],
-      ['auto.components.settings.integrations.search.c450244ad7', 'integration']
-    ])
-  },
-  {
-    targetSectionId: INTEGRATION_SETTING_TARGET_IDS.gitlab,
-    title: translate(
-      'auto.components.settings.integrations.search.cd74b2f587',
-      'GitLab integration'
-    ),
-    description: translate(
-      'auto.components.settings.integrations.search.6e2ab619c6',
-      'GitLab authentication via the glab CLI.'
-    ),
-    keywords: searchKeywords([
-      ['auto.components.settings.integrations.search.b939695c69', 'gitlab'],
-      ['auto.components.settings.integrations.search.b40cbe5de4', 'glab'],
-      ['auto.components.settings.integrations.search.c450244ad7', 'integration'],
-      ['auto.components.settings.integrations.search.581844769a', 'mr'],
-      ['auto.components.settings.integrations.search.371ee914d2', 'merge request']
-    ])
-  },
-  {
     targetSectionId: INTEGRATION_SETTING_TARGET_IDS.bitbucket,
     title: translate(
       'auto.components.settings.integrations.search.9e238582e8',
@@ -108,41 +74,6 @@ export const getIntegrationsPaneSearchEntries = createLocalizedCatalog(() => [
       ['auto.components.settings.integrations.search.c450244ad7', 'integration'],
       ['auto.components.settings.integrations.search.8c568d761c', 'pull request'],
       ['auto.components.settings.integrations.search.2ec2bd328c', 'api token']
-    ])
-  },
-  {
-    targetSectionId: INTEGRATION_SETTING_TARGET_IDS.jira,
-    title: translate('auto.components.settings.integrations.search.d8906d60a9', 'Jira integration'),
-    description: translate(
-      'auto.components.settings.integrations.search.76f6af7c57',
-      'Connect Jira Cloud or update Jira API token credentials.'
-    ),
-    keywords: searchKeywords([
-      ['auto.components.settings.integrations.search.e1263dd748', 'jira'],
-      ['auto.components.settings.integrations.search.7345b7c3e6', 'atlassian'],
-      ['auto.components.settings.integrations.search.c450244ad7', 'integration'],
-      ['auto.components.settings.integrations.search.2ec2bd328c', 'api token'],
-      ['auto.components.settings.integrations.search.20540996ef', 'credentials'],
-      ['auto.components.settings.integrations.search.3c3d3d8ffa', 'connect'],
-      ['auto.components.settings.integrations.search.a626990bd2', 'disconnect']
-    ])
-  },
-  {
-    targetSectionId: INTEGRATION_SETTING_TARGET_IDS.linear,
-    title: translate(
-      'auto.components.settings.integrations.search.d905b3ecee',
-      'Linear integration'
-    ),
-    description: translate(
-      'auto.components.settings.integrations.search.16a486a49d',
-      'Connect Linear to browse and link issues.'
-    ),
-    keywords: searchKeywords([
-      ['auto.components.settings.integrations.search.7319e3015b', 'linear'],
-      ['auto.components.settings.integrations.search.c450244ad7', 'integration'],
-      ['auto.components.settings.integrations.search.faa0b5a0d9', 'api key'],
-      ['auto.components.settings.integrations.search.3c3d3d8ffa', 'connect'],
-      ['auto.components.settings.integrations.search.a626990bd2', 'disconnect']
     ])
   }
 ])

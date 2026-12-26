@@ -24,7 +24,6 @@ import {
 import { isWorkspaceBoardAvailable } from '../../../../shared/settings/workspace-board-availability'
 import { readRuntimeStatuses } from '@/store/slices/runtime-status/views/runtime-status-owner'
 import type { usePluginCommands } from '@/store/plugins/catalog/plugin-contribution-catalog'
-import { isGitRepoKind } from '../../../../shared/repository/repo-kind'
 import { openPluginsFromShortcut } from '@/components/app-rail/open-plugins-shortcut'
 import { resolveActiveTabRenameTarget } from '@/lib/app-commands/active-tab-rename-target'
 import { createPluginsSettingsShortcutHandler } from '@/lib/app-commands/plugin-settings-shortcut-handler'
@@ -237,16 +236,7 @@ export function createAppCommandHandlers(
         })
       }
     ],
-    [
-      'view.tasks',
-      () => {
-        const store = useAppStore.getState()
-        if (activeView === 'settings' || !store.repos.some((repo) => isGitRepoKind(repo))) {
-          return false
-        }
-        return claim('view.tasks', () => store.openTaskPage())
-      }
-    ],
+    ['view.tasks', () => false],
     [
       'view.plugins',
       createPluginsSettingsShortcutHandler(input?.target, () =>

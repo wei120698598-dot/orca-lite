@@ -27,23 +27,6 @@ export function macTerminalHostIdentitySettingAvailable(): boolean {
 export const getExperimentalSearchEntry = createLocalizedCatalog(
   () =>
     ({
-      pet: {
-        title: translate('auto.components.settings.experimental.search.87d99e634b', 'Pet'),
-        description: translate(
-          'auto.components.settings.experimental.search.6b5a56ac35',
-          'Floating animated pet in the bottom-right corner.'
-        ),
-        keywords: searchKeywords([
-          ['auto.components.settings.experimental.search.0d24759f14', 'experimental'],
-          ['auto.components.settings.experimental.search.051203d37c', 'pet'],
-          ['auto.components.settings.experimental.search.b54cea709b', 'sidekick'],
-          ['auto.components.settings.experimental.search.2a33975d72', 'mascot'],
-          ['auto.components.settings.experimental.search.9f5609bfb8', 'overlay'],
-          ['auto.components.settings.experimental.search.65df471ab2', 'animated'],
-          ['auto.components.settings.experimental.search.791fefc0b0', 'corner'],
-          ['auto.components.settings.experimental.search.9af7a518db', 'character']
-        ])
-      },
       agentDashboard: {
         title: translate(
           'auto.components.settings.experimental.search.agentDashboard.eaf17a7214',

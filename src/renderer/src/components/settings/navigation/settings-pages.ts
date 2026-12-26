@@ -127,7 +127,7 @@ export const SETTINGS_PAGES: readonly SettingsPageDefinition[] = [
     group: 'connections',
     titleKey: 'settings.pages.integrations',
     titleDefault: 'Integrations',
-    members: ['integrations', 'tasks', 'linear']
+    members: ['integrations']
   },
   {
     id: 'sharing',

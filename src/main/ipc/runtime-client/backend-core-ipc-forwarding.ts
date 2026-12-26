@@ -93,20 +93,6 @@ export function createBackendCoreIpcForwarder(
     if (!isCurrentRenderer(event)) {
       throw new Error(`Core IPC call (${channel}) must originate from the current main frame`)
     }
-    if (channel === 'gh:reportVisiblePRRefreshCandidates') {
-      const incarnation = options.getBackendIncarnation()
-      const report = args[0]
-      // A report sent before restart can arrive before the replacement has seen any generation.
-      if (
-        !incarnation ||
-        typeof report !== 'object' ||
-        report === null ||
-        !('backendIncarnation' in report) ||
-        report.backendIncarnation !== incarnation
-      ) {
-        return false
-      }
-    }
     const senderWindow = resolveCoreSenderWindow(event.sender, channel)
     options.trackSender(event.sender)
     const controller = new AbortController()

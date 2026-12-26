@@ -6,10 +6,7 @@ import type { Repo } from '../../../../../shared/repository/repo-types'
 import type { RepoIcon } from '../../../../../shared/repository/appearance/repo-icon'
 import { explicitRepoMarkColor } from '../../../../../shared/repository/appearance/repo-mark-appearance'
 import { RepositoryIconColorSection } from '../../settings/repository/identity/RepositoryIconColorSection'
-import {
-  useRepositoryIconActions,
-  type RepoAppearanceUpdate
-} from '../../settings/repository/identity/use-repository-icon-actions'
+import type { RepoAppearanceUpdate } from '../../settings/repository/identity/use-repository-icon-actions'
 import type { ProjectRemoteDisplay } from './project-remote-display'
 import { useRepoMarkAppearance } from '../RepoMark'
 import { GlyphPanel, LettersPanel, useSuggestedMonogram } from './ProjectIconStylePanels'
@@ -35,7 +32,6 @@ function iconStyleOf(repoIcon: RepoIcon): IconStyle {
 
 export function ProjectAppearanceEditor({
   repo,
-  remote,
   autoColor,
   appearanceEpoch,
   intendedIcon,
@@ -55,8 +51,8 @@ export function ProjectAppearanceEditor({
   // Why: opening Letters previews a suggestion; browsing away untouched must give the old icon back.
   const previewedFromRef = React.useRef<{ icon: RepoIcon | null; epoch: number } | null>(null)
   const currentEpoch = useLatestHandler(() => appearanceEpoch)
-  // Any icon write from this editor, the GitHub action included, ends the preview. A write begun
-  // before a Reset or Undo (a GitHub lookup, upload or favicon still resolving) is dropped.
+  // Any icon write from this editor ends the preview. A write begun
+  // before a Reset or Undo (upload or favicon still resolving) is dropped.
   const writeAppearance = (repoId: string, updates: RepoAppearanceUpdate): Promise<unknown> => {
     if (appearanceEpoch !== currentEpoch()) {
       return Promise.resolve(false)
@@ -66,7 +62,6 @@ export function ProjectAppearanceEditor({
     }
     return updateRepo(repoId, updates)
   }
-  const actions = useRepositoryIconActions(repo, writeAppearance)
   const { icon } = useRepoMarkAppearance(repo)
   const [style, setStyle] = React.useState<IconStyle>(() => iconStyleOf(icon))
   const suggestedLetters = useSuggestedMonogram(repo)
@@ -142,9 +137,6 @@ export function ProjectAppearanceEditor({
             // A fresh list on Reset or Undo drops any fetch still loading and its error.
             key={`${repo.id}:${appearanceEpoch}`}
             repo={repo}
-            remote={remote}
-            loadingGitHub={actions.loadingGitHub}
-            onUseGitHubAvatar={() => void actions.applyGitHubAvatar()}
             onSetIcon={setIcon}
           />
         </TabsContent>

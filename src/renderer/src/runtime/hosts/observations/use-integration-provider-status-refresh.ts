@@ -12,7 +12,7 @@ import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { appStoreActions } from '@/store/actions'
 
 export function useIntegrationProviderStatusRefresh(
-  hostScope?: SettingsHostScope,
+  _hostScope?: SettingsHostScope,
   reviewHostScope?: SettingsHostScope
 ): boolean {
   const environmentId = useAppStoreKey(
@@ -21,12 +21,6 @@ export function useIntegrationProviderStatusRefresh(
   )
   const preflightStatusChecked = useAppStoreKey('preflightStatusChecked')
   const preflightStatusContextKey = useAppStoreKey('preflightStatusContextKey')
-  const linearStatusChecked = useAppStoreKey('linearStatusChecked')
-  const linearStatusContextKey = useAppStoreKey('linearStatusContextKey')
-  const jiraStatusChecked = useAppStoreKey('jiraStatusChecked')
-  const jiraStatusContextKey = useAppStoreKey('jiraStatusContextKey')
-  const checkLinearConnection = appStoreActions.checkLinearConnection
-  const checkJiraConnection = appStoreActions.checkJiraConnection
   const refreshPreflightStatus = appStoreActions.refreshPreflightStatus
   const { expectedPreflightContextKey, storePreflightRuntimeKey } = useAppStore(
     useShallow((s) => {
@@ -48,53 +42,21 @@ export function useIntegrationProviderStatusRefresh(
     !reviewHostScope || (reviewHostScope.available && storeOwnsReviewTarget === true)
   const providerRuntimeContextKey = useEnvironmentRuntimeContextKey(environmentId)
   const preflightStatusCurrent = preflightStatusContextKey === expectedPreflightContextKey
-  const linearStatusCurrent = linearStatusContextKey === providerRuntimeContextKey
-  const jiraStatusCurrent = jiraStatusContextKey === providerRuntimeContextKey
-  const pickedIdentity = hostScope?.available
-    ? getEnvironmentRuntimeIdentityKey(
-        hostScope.target.kind === 'environment' ? hostScope.target.environmentId : null
-      )
-    : null
-  // When Integrations shows another host, task-tracker cards read that host directly.
-  const skipTaskTrackers =
-    hostScope !== undefined &&
-    (pickedIdentity === null || !providerRuntimeContextKey.startsWith(`${pickedIdentity}#`))
 
   useEffect(() => {
     // Reopening re-asks only while a CLI is not signed in or Gitea was read too early, so an outside sign-in shows up and a ready card never re-probes.
     const status = useAppStore.getState().preflightStatus
-    if (
-      usesStorePreflight &&
-      status &&
-      (!status.gh.authenticated ||
-        (status.glab?.installed && !status.glab.authenticated) ||
-        status.gitea?.loginShellPending)
-    ) {
+    if (usesStorePreflight && status && status.gitea?.loginShellPending) {
       void refreshPreflightStatus()
     }
   }, [expectedPreflightContextKey, refreshPreflightStatus, usesStorePreflight])
 
   useEffect(() => {
-    if (!skipTaskTrackers && (!linearStatusCurrent || !linearStatusChecked)) {
-      void checkLinearConnection()
-    }
-    if (!skipTaskTrackers && (!jiraStatusCurrent || !jiraStatusChecked)) {
-      void checkJiraConnection()
-    }
     if (usesStorePreflight && (!preflightStatusCurrent || !preflightStatusChecked)) {
       void refreshPreflightStatus()
     }
   }, [
-    skipTaskTrackers,
     usesStorePreflight,
-    checkJiraConnection,
-    checkLinearConnection,
-    jiraStatusChecked,
-    jiraStatusCurrent,
-    jiraStatusContextKey,
-    linearStatusChecked,
-    linearStatusCurrent,
-    linearStatusContextKey,
     expectedPreflightContextKey,
     preflightStatusChecked,
     preflightStatusContextKey,

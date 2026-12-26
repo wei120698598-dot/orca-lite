@@ -1,7 +1,5 @@
 import type { WorkspaceAttachment } from '../../shared/worktree/types'
 import type { RuntimeStatus } from '../../shared/remote-runtime/session-graph/runtime-session-contracts'
-import type { JiraIssue } from '../../shared/jira/jira-types'
-import { isResolvedJiraIssueMatch, JIRA_ISSUE_KEY_PATTERN } from '../../shared/jira/jira-issue-url'
 import { WORKTREE_LINKED_ITEMS_DELTA_RUNTIME_CAPABILITY } from '../../shared/workspace-attachments/workspace-attachment-capabilities'
 import {
   getWorkspaceReferenceIdentity,
@@ -12,9 +10,8 @@ import type { HandlerContext } from '../dispatch/dispatch'
 import type { RuntimeClient } from '../runtime/client'
 import { RuntimeClientError } from '../runtime/connection/types'
 import { getOptionalStringFlag, getPresentNonBlankRepeatedStringFlag } from '../arguments/flags'
-import { resolveJiraTarget } from '../jira/jira-target'
 
-type ReferenceInput = { key: string } | { item: WorkspaceAttachment }
+type ReferenceInput = { item: WorkspaceAttachment }
 
 export function parseReferenceUrls(urls: string[]): WorkspaceAttachment[] {
   try {
@@ -31,55 +28,14 @@ export function parseReferenceUrls(urls: string[]): WorkspaceAttachment[] {
 }
 
 export function parseReferenceInputs(values: string[]): ReferenceInput[] {
-  return values.map((value) =>
-    JIRA_ISSUE_KEY_PATTERN.test(value.trim())
-      ? { key: value.trim().toUpperCase() }
-      : { item: parseReferenceUrls([value])[0] }
-  )
+  return parseReferenceUrls(values).map((item) => ({ item }))
 }
 
 export async function resolveReferenceInputs(
-  context: HandlerContext,
+  _context: HandlerContext,
   inputs: ReferenceInput[]
 ): Promise<WorkspaceAttachment[]> {
-  getOptionalStringFlag(context.flags, 'reference-site')
-  const firstKey = inputs.find((input) => 'key' in input)
-  const target =
-    firstKey && 'key' in firstKey
-      ? await resolveJiraTarget(context, firstKey.key, { siteFlag: 'reference-site' })
-      : undefined
-  const resolvedKeys = new Map<string, WorkspaceAttachment>()
-  const references = new Map<string, WorkspaceAttachment>()
-  for (const input of inputs) {
-    let item: WorkspaceAttachment
-    if ('item' in input) {
-      item = input.item
-    } else {
-      const cached = resolvedKeys.get(input.key)
-      if (cached) {
-        item = cached
-      } else {
-        if (!target) {
-          throw new RuntimeClientError('invalid_argument', 'No Jira site selected for issue keys.')
-        }
-        const { result: issue } = await context.client.call<JiraIssue | null>(
-          'jira.lookupIssueSummary',
-          { key: input.key, siteId: target.siteId }
-        )
-        if (!issue || !isResolvedJiraIssueMatch(target.site, issue) || !issue.title.trim()) {
-          throw new RuntimeClientError(
-            'jira_issue_unavailable',
-            `Jira did not return issue ${input.key} with a title on the selected site.`
-          )
-        }
-        item = { ...parseReferenceUrls([issue.url])[0], title: issue.title }
-        resolvedKeys.set(input.key, item)
-      }
-    }
-    const identity = getWorkspaceReferenceIdentity(item)
-    references.set(identity, { ...references.get(identity), ...item })
-  }
-  return [...references.values()]
+  return inputs.map(({ item }) => item)
 }
 
 export async function assertReferenceWritesSupported(client: RuntimeClient): Promise<void> {

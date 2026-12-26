@@ -68,23 +68,9 @@ export function AppearanceSidebarAdvancedSettings({
       ) : null}
 
       <SearchableSetting
-        title={t('auto.components.settings.AppearancePane.e0f9902e18', 'Show Tasks button')}
+        title={t('auto.components.settings.AppearancePane.7be0027489', 'Show Automations button')}
         description={sidebarEntries[0]?.description}
         keywords={sidebarEntries[0]?.keywords}
-      >
-        <SettingsSwitchRow
-          label={t('auto.components.settings.AppearancePane.e0f9902e18', 'Show Tasks button')}
-          checked={settings.showTasksButton !== false}
-          onChange={() =>
-            updateSettings({ showTasksButton: !(settings.showTasksButton !== false) })
-          }
-        />
-      </SearchableSetting>
-
-      <SearchableSetting
-        title={t('auto.components.settings.AppearancePane.7be0027489', 'Show Automations button')}
-        description={sidebarEntries[1]?.description}
-        keywords={sidebarEntries[1]?.keywords}
       >
         <SettingsSwitchRow
           label={t('auto.components.settings.AppearancePane.7be0027489', 'Show Automations button')}
@@ -99,8 +85,8 @@ export function AppearanceSidebarAdvancedSettings({
 
       <SearchableSetting
         title={t('auto.components.settings.AppearancePane.d2b4ddbea0', 'Show Orca Mobile button')}
-        description={sidebarEntries[2]?.description}
-        keywords={sidebarEntries[2]?.keywords}
+        description={sidebarEntries[1]?.description}
+        keywords={sidebarEntries[1]?.keywords}
       >
         <SettingsSwitchRow
           label={t('auto.components.settings.AppearancePane.d2b4ddbea0', 'Show Orca Mobile button')}

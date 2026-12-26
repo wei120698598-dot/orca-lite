@@ -74,28 +74,12 @@ export const LAZY_INTEGRATION_RPC_METHOD_GROUPS = [
   ),
   prefixRpcMethodGroup(['speech.'], async () => (await import('./speech/speech')).SPEECH_METHODS),
   prefixRpcMethodGroup(
-    ['gitlab.'],
-    async () => (await import('./source-control/gitlab/gitlab')).GITLAB_METHODS
-  ),
-  prefixRpcMethodGroup(
     ['bitbucket.'],
     async () => (await import('./source-control/bitbucket/bitbucket')).BITBUCKET_METHODS
   ),
   prefixRpcMethodGroup(
     ['hostedReview.'],
     async () => (await import('./source-control/reviews/hosted-review')).HOSTED_REVIEW_METHODS
-  ),
-  prefixRpcMethodGroup(['linear.'], async () => {
-    const [{ LINEAR_METHODS }, { LINEAR_AGENT_ACCESS_METHODS }] = await Promise.all([
-      import('./integrations/linear/linear'),
-      import('./integrations/linear/linear-agent-access')
-    ])
-    return [...LINEAR_METHODS, ...LINEAR_AGENT_ACCESS_METHODS]
-  }),
-  prefixRpcMethodGroup(
-    ['jira.'],
-    async () => (await import('./integrations/jira/jira')).JIRA_METHODS,
-    { streamingNames: ['jira.attachmentImage', 'jira.getIssueStream', 'jira.issueCommentsStream'] }
   ),
   prefixRpcMethodGroup(
     ['computer.'],

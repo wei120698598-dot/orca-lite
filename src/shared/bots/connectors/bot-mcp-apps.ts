@@ -197,22 +197,6 @@ export const BOT_MCP_APPS: readonly BotMcpApp[] = [
     category: 'coding'
   },
   {
-    id: 'gitlab',
-    name: 'GitLab',
-    line: 'Read and update issues and merge requests',
-    url: 'https://{host}/api/v4/mcp',
-    // Self-managed and Dedicated instances serve it at their own host.
-    variable: {
-      key: 'host',
-      label: 'GitLab address (optional)',
-      default: 'gitlab.com',
-      placeholder: 'gitlab.example.com',
-      hint: 'For self-managed or Dedicated. Leave empty for GitLab.com.'
-    },
-    signIn: 'browser',
-    category: 'coding'
-  },
-  {
     id: 'context7',
     name: 'Context7',
     line: 'Current docs and examples for code libraries',

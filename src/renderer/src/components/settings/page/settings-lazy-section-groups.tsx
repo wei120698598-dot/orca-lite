@@ -27,7 +27,6 @@ const CAPABILITY_SECTIONS = new Set([
   'mcp-servers',
   'accounts',
   'orchestration',
-  'linear',
   'computer-use',
   'voice'
 ])
@@ -46,7 +45,7 @@ const SETUP_WORKFLOW_SECTIONS = new Set([
   'workspace-cleanup'
 ])
 
-const GIT_TASK_SECTIONS = new Set(['git', 'tasks'])
+const GIT_TASK_SECTIONS = new Set(['git'])
 
 const INTERFACE_PRIMARY_SECTIONS = new Set([
   'terminal',
@@ -76,7 +75,6 @@ const LazyCapabilityGroup = lazyWithPreload(() =>
           {m.renderMcpServersSettingsSection(context, t)}
           {m.renderAccountsSettingsSection(context, t)}
           {m.renderOrchestrationSettingsSection(context, t)}
-          {m.renderLinearSettingsSection(context, t)}
           {m.renderDesktopCapabilitySettingsSections(context, t)}
         </>
       )
@@ -109,12 +107,7 @@ const LazySetupWorkflowGroup = lazyWithPreload(() =>
 const LazyGitTaskGroup = lazyWithPreload(() =>
   import('./settings-git-task-section-renderers').then((m) => ({
     default: function GitTaskSettingsGroup({ context, t }: SectionGroupProps) {
-      return (
-        <>
-          {m.renderGitSettingsSection(context, t)}
-          {m.renderTasksSettingsSection(context, t)}
-        </>
-      )
+      return <>{m.renderGitSettingsSection(context, t)}</>
     }
   }))
 )

@@ -9,7 +9,6 @@ import { translate } from '@/i18n/i18n'
 import { searchKeywords } from '../search/settings-search-keywords'
 import { createLocalizedCatalog } from '@/i18n/localized-catalog'
 import { getGeneralProjectRuntimeSearchEntries } from './project-runtime/general-project-runtime-search'
-import { getGeneralSupportSearchEntries } from './general-support-search'
 import {
   getAutomaticUpdatesSearchEntry,
   getCheckForUpdatesSearchEntry,
@@ -226,8 +225,7 @@ export function getGeneralPaneSearchEntries(
     ...(options.includeSettingsFile && !isWebClientLocation()
       ? [getSettingsFileSearchEntry()]
       : []),
-    ...getGeneralUpdateSearchEntries(options),
-    ...getGeneralSupportSearchEntries()
+    ...getGeneralUpdateSearchEntries(options)
   ]
 }
 
@@ -283,9 +281,5 @@ export const getGeneralUpdatesHeadingSearchEntries = createLocalizedCatalog(() =
 export function getGeneralUpdatesCardSearchEntries(
   options?: GeneralUpdateSearchOptions
 ): SettingsSearchEntry[] {
-  return [
-    ...getGeneralUpdatesHeadingSearchEntries(),
-    ...getGeneralUpdateSearchEntries(options),
-    ...getGeneralSupportSearchEntries()
-  ]
+  return [...getGeneralUpdatesHeadingSearchEntries(), ...getGeneralUpdateSearchEntries(options)]
 }

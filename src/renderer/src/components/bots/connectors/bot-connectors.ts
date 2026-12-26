@@ -15,9 +15,7 @@ import { IMESSAGE_HOST_CAPABILITY } from '../../../../../shared/connector-imessa
 import { MessageCircle, Webhook } from 'lucide-react'
 import { translate } from '@/i18n/i18n'
 import { useBotDiscord } from '@/lib/bot-discord-state'
-import { useBotGitHub } from '@/lib/bot-github-state'
 import { useBotLark } from '@/lib/bot-lark-state'
-import { useBotLinear } from '@/lib/bot-linear-state'
 import { imessageState } from '@/lib/bot-imessage-state'
 import { useBotTelegram } from '@/lib/bot-telegram-state'
 import {
@@ -30,10 +28,8 @@ import {
 } from '../../../../../shared/bot-types'
 import { localConnectorStartupError } from './bot-connector-status'
 import { DiscordIcon } from '../../icons/DiscordIcon'
-import { GitHubIcon } from '../../icons/GitHubIcon'
 import { GoogleIcon } from '../../icons/GoogleIcon'
 import { LarkIcon } from '../../icons/LarkIcon'
-import { LinearIcon } from '../../icons/LinearIcon'
 import { SlackIcon } from '../../icons/SlackIcon'
 import { TelegramIcon } from '../../icons/TelegramIcon'
 import { useWebhooksConnector } from '../webhooks/use-webhooks-connector'
@@ -80,8 +76,6 @@ export const BOT_CONNECTORS: readonly BotConnector[] = [
     add: 'link'
   },
   { id: 'google', label: 'Google', Icon: GoogleIcon, available: true, add: 'link' },
-  { id: 'linear', label: 'Linear', Icon: LinearIcon, available: true, add: 'link' },
-  { id: 'github', label: 'GitHub', Icon: GitHubIcon, available: true, add: 'link' },
   {
     id: 'webhooks',
     get label() {
@@ -100,14 +94,12 @@ export const ACCOUNT_CONNECTORS = BOT_CONNECTORS.filter((connector) => connector
 export function useBotConnectorAvailable(
   hostId: ExecutionHostId = LOCAL_EXECUTION_HOST_ID
 ): (connector: BotConnector) => boolean {
-  const linear = useBotLinear(hostId)
-  const github = useBotGitHub(hostId)
   const discord = useBotDiscord(hostId)
   const telegram = useBotTelegram(hostId)
   const lark = useBotLark(hostId)
   const cloudOn = {
-    linear: cloudHasIt(linear.status),
-    github: cloudHasIt(github.status),
+    linear: false,
+    github: false,
     // A teammate on a shared bot, or a blocked account, can't set Discord up.
     discord: cloudHasIt(discord.status) && (discord.status !== 'ready' || discord.discord.allowed),
     telegram: localConnectorAvailable(telegram),
