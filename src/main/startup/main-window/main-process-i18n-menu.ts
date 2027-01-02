@@ -176,7 +176,6 @@ export async function initializeMainProcessI18nAndMenu(): Promise<void> {
       const settings = settingsSource.getSettings()
       const ui = settingsSource.getUI()
       return {
-        showTasksButton: isAppearanceSettingVisible(settings, 'showTasksButton'),
         showAutomationsButton: isAppearanceSettingVisible(settings, 'showAutomationsButton'),
         showMobileButton: isAppearanceSettingVisible(settings, 'showMobileButton'),
         showTitlebarAppName: isAppearanceSettingVisible(settings, 'showTitlebarAppName'),

@@ -19,7 +19,6 @@ import { createAppWindowMenu, type AppWindowMenuState } from './app-menu-window'
 const CHECK_FOR_UPDATES_ID = 'check-for-updates'
 
 export type AppearanceMenuState = {
-  showTasksButton: boolean
   showAutomationsButton: boolean
   showMobileButton: boolean
   showTitlebarAppName: boolean
@@ -206,12 +205,6 @@ function buildAndApplyMenu(options: RegisterAppMenuOptions): void {
         click: () => onToggleAppearance('statusBarVisible')
       },
       { type: 'separator' },
-      {
-        label: translateMain('menu.showTasksButton', 'Show Tasks Button'),
-        type: 'checkbox',
-        checked: appearance.showTasksButton,
-        click: () => onToggleAppearance('showTasksButton')
-      },
       {
         label: translateMain('menu.showAutomationsButton', 'Show Automations Button'),
         type: 'checkbox',

@@ -17,7 +17,6 @@ import {
 } from './sidebar-nav-controls'
 import { WorktreeJumpPalette } from '@/components/worktree-jump/worktree-jump-palette-preload'
 import { useTranslate } from '@/i18n/use-translate'
-import { lazyWithRetry } from '@/app-shell/startup/lazy-with-retry'
 import type { GlobalSettings } from '#shared/settings/global-settings-types'
 import { useBotsEnabled } from '@/lib/bot-catalog'
 import { PluginPageIconRow } from './PluginPageIconRow'
@@ -60,14 +59,6 @@ export function shouldShowAgentDashboardButton(
   return false
 }
 
-const LazySidebarTaskNavButton = lazyWithRetry(
-  () =>
-    import('./SidebarTaskNavButton').then((module) => ({
-      default: module.SidebarTaskNavButton
-    })),
-  { reloadKey: 'sidebar-task-nav-button' }
-)
-
 const SidebarNav = React.memo(function SidebarNav({
   searchAccessory,
   projectScoped = false
@@ -97,10 +88,6 @@ const SidebarNav = React.memo(function SidebarNav({
   const openModal = appStoreActions.openModal
   const updateSettings = appStoreActions.updateSettings
   const highlightedPage = useHighlightedNavPage()
-  const showTasksButton = useAppStoreKey(
-    'settings',
-    (settings) => settings?.showTasksButton !== false
-  )
   const showAutomationsButton = useAppStoreKey('settings', (settings) =>
     shouldShowAutomationsButton(settings)
   )
@@ -201,11 +188,6 @@ const SidebarNav = React.memo(function SidebarNav({
       {projectScoped ? null : (
         <>
           {appRailVisible ? null : <PluginPageIconRow />}
-          {showTasksButton && !appRailVisible ? (
-            <React.Suspense fallback={<div className="h-8" aria-hidden="true" />}>
-              <LazySidebarTaskNavButton />
-            </React.Suspense>
-          ) : null}
           {showArtifactsButton && !appRailVisible ? (
             <ContextMenu>
               <ContextMenuTrigger asChild>
