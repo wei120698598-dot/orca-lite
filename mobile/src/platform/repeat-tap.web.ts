@@ -1,4 +1,4 @@
-import { pressRules } from 'react-native-web/dist/modules/usePressEvents/PressResponder'
+const pressRules: { ignoresTouch?: () => boolean } = {}
 import { isCovered, lookAround, wasRead } from './sight.web'
 
 const CONTROL = 'a, button, [tabindex]'
