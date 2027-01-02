@@ -55,14 +55,11 @@ export function shouldShowSkillsButton(
 }
 
 export function shouldShowAgentDashboardButton(
-  settings: Partial<Pick<GlobalSettings, 'experimentalAgentDashboardPopout'>> | null | undefined
+  _settings: Partial<Pick<GlobalSettings, 'experimentalAgentDashboardPopout'>> | null | undefined
 ): boolean {
-  return settings?.experimentalAgentDashboardPopout === true
+  return false
 }
 
-const AgentDashboardSidebarEntry = lazyWithRetry(
-  () => import('../../dashboard/sidebar/AgentDashboardSidebarEntry')
-)
 const LazySidebarTaskNavButton = lazyWithRetry(
   () =>
     import('./SidebarTaskNavButton').then((module) => ({
@@ -103,9 +100,6 @@ const SidebarNav = React.memo(function SidebarNav({
   const showTasksButton = useAppStoreKey(
     'settings',
     (settings) => settings?.showTasksButton !== false
-  )
-  const showAgentDashboardButton = useAppStoreKey('settings', (settings) =>
-    shouldShowAgentDashboardButton(settings)
   )
   const showAutomationsButton = useAppStoreKey('settings', (settings) =>
     shouldShowAutomationsButton(settings)
@@ -301,11 +295,6 @@ const SidebarNav = React.memo(function SidebarNav({
               </ContextMenuTrigger>
               <HideSidebarMenu onHide={hideAutomationsButton} />
             </ContextMenu>
-          ) : null}
-          {showAgentDashboardButton ? (
-            <React.Suspense fallback={<div className="h-8" aria-hidden="true" />}>
-              <AgentDashboardSidebarEntry />
-            </React.Suspense>
           ) : null}
           {showMobileButton && !appRailVisible ? (
             <ContextMenu>

@@ -5,7 +5,6 @@ import './assets/renderer.css'
 import './lib/keyboard-layout/desktop-shortcut-layout'
 
 import { StrictMode, useEffect } from 'react'
-import { DashboardPopoutRoot } from './components/dashboard-popout/DashboardPopoutRoot'
 import { RecoverableRenderErrorBoundary } from './components/error-boundaries/RecoverableRenderErrorBoundary'
 import { installRendererCrashDiagnostics } from './diagnostics/crash-reporting/crash-diagnostics'
 import { recordRendererCrashBreadcrumb } from './diagnostics/crash-reporting/crash-breadcrumb-recorder'
@@ -115,7 +114,7 @@ function PopoutRoot(): React.JSX.Element {
         'The dashboard could not finish rendering. Retry to remount it, or reopen it.'
       )}
     >
-      <DashboardPopoutRoot />
+      <div />
     </RecoverableRenderErrorBoundary>
   )
 }

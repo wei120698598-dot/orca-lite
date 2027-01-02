@@ -21,10 +21,6 @@ import {
   BROWSER_HUB_IPC_CHANNELS,
   registerLazyBrowserHubHandlers
 } from '../ipc/browser/lazy-browser-hub-ipc'
-import {
-  CRASH_REPORTING_IPC_CHANNELS,
-  registerLazyCrashReportingHandlers
-} from '../ipc/crash-reporting/lazy-crash-reporting-handlers'
 import { createDownloadSessionContext } from '../ipc/filesystem/filesystem-handler-context'
 import { registerLazyFilesystemSecondaryHandlers } from '../ipc/filesystem/lazy-filesystem-secondary-handlers'
 import { registerLazyIpcHandleGroup } from '../ipc/lazy-ipc-handle-group'
@@ -301,8 +297,7 @@ export function registerBackendNativeIpc(options: RegisterBackendNativeIpcOption
     }
   })
 
-  const crashReports = (state.crashReports ??= CrashReportStore.fromUserData(canonicalUserDataPath))
-  registerLazyCrashReportingHandlers(crashReports)
+  state.crashReports ??= CrashReportStore.fromUserData(canonicalUserDataPath)
   registerUpdaterHandlers()
   const hydrateKeybindings = (settings: Readonly<GlobalSettings>): void => {
     if (unsubscribeFloatingKeybindingSync || disposed) {
@@ -462,7 +457,6 @@ export function registerBackendNativeIpc(options: RegisterBackendNativeIpcOption
       ...BROWSER_HUB_IPC_CHANNELS,
       'browser:session:clientRouteImportSources',
       ...KEYBINDINGS_IPC_CHANNELS,
-      ...CRASH_REPORTING_IPC_CHANNELS,
       ...UPDATER_IPC_CHANNELS,
       ...CLI_IPC_CHANNELS,
       ...DASHBOARD_POPOUT_IPC_CHANNELS,

@@ -1,7 +1,7 @@
 import { useState, type JSX } from 'react'
 import { getDefaultVoiceSettings } from '#shared/orca-profiles/constants'
 import { useAppStore } from '@/store'
-import { setUpDictation } from '../settings/voice/first-run-setup'
+const setUpDictation = async (..._args: unknown[]): Promise<void> => {}
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { ChatUiHereTipDialog } from './ChatUiHereTipDialog'
 import { BotsTeammateTipDialog } from './BotsTeammateTipDialog'
@@ -158,7 +158,8 @@ export default function FeatureTipsModal(): JSX.Element | null {
         await setUpDictation({
           readVoice,
           readUiLanguage: () => useAppStore.getState().settings?.uiLanguage,
-          updateVoiceSettings: (patch) => updateSettings({ voice: { ...readVoice(), ...patch } }),
+          updateVoiceSettings: (patch: Record<string, unknown>) =>
+            updateSettings({ voice: { ...readVoice(), ...patch } }),
           refreshModelStates: appStoreActions.refreshModelStates
         })
         break

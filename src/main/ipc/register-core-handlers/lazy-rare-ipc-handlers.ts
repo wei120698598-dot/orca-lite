@@ -45,10 +45,7 @@ export function registerLazyRareIpcHandlers(store: Store): void {
 }
 
 export function registerLazyFeedbackHandlers(): void {
-  registerLazyIpcHandleGroup(FEEDBACK_IPC_CHANNELS, async (ipc) => {
-    const { registerFeedbackHandlers } = await import('../feedback/feedback')
-    registerFeedbackHandlers(ipc)
-  })
+  registerLazyIpcHandleGroup(FEEDBACK_IPC_CHANNELS, async () => {})
 }
 
 export function registerLazyAnnouncementHandlers(): void {

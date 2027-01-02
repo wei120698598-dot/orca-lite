@@ -9,7 +9,6 @@ import {
   type OptInOnlyExperimentVisibility
 } from './experimental-search'
 import { useTranslate } from '@/i18n/use-translate'
-import { AgentDashboardExperimentalSetting } from '../../dashboard/settings/AgentDashboardExperimentalSetting'
 import { EphemeralVmsExperimentalSetting } from '../virtual-machines/recipes/EphemeralVmsExperimentalSetting'
 import { BunAotRuntimeExperimentalSetting } from './BunAotRuntimeExperimentalSetting'
 import { AgentHibernationExperimentalSetting } from './AgentHibernationExperimentalSetting'
@@ -36,8 +35,7 @@ type ExperimentalPaneProps = {
 export function ExperimentalPane({
   settings,
   updateSettings,
-  hostScope = LOCAL_SETTINGS_HOST_SCOPE,
-  optInOnlyExperimentRows
+  hostScope = LOCAL_SETTINGS_HOST_SCOPE
 }: ExperimentalPaneProps): React.JSX.Element {
   const t = useTranslate()
   const searchQuery = useAppStoreKey('settingsSearchQuery')
@@ -48,9 +46,6 @@ export function ExperimentalPane({
   const showNewAgentLoader = matchesSettingsSearch(searchQuery, [
     getExperimentalSearchEntry().newAgentLoader
   ])
-  const showAgentDashboard =
-    optInOnlyExperimentRows.agentDashboard &&
-    matchesSettingsSearch(searchQuery, [getExperimentalSearchEntry().agentDashboard])
   const showAgentHibernation = matchesSettingsSearch(searchQuery, [
     getExperimentalSearchEntry().agentHibernation
   ])
@@ -64,10 +59,6 @@ export function ExperimentalPane({
   return (
     <div className="space-y-10">
       <SettingsGroup>
-        {showAgentDashboard ? (
-          <AgentDashboardExperimentalSetting settings={settings} updateSettings={updateSettings} />
-        ) : null}
-
         {showUnifiedSidebar ? (
           <UnifiedSidebarExperimentalSetting settings={settings} updateSettings={updateSettings} />
         ) : null}

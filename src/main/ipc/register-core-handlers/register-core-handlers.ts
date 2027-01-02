@@ -21,7 +21,6 @@ import { registerGitHubHandlers } from '../source-control/github'
 import { registerLazyGitLabHandlers } from '../source-control/lazy-gitlab-handlers'
 import { registerLazyLinearHandlers } from '../linear/lazy-linear-handlers'
 import { registerLazyJiraHandlers } from '../jira/lazy-jira-handlers'
-import { registerLazyCrashReportingHandlers } from '../crash-reporting/lazy-crash-reporting-handlers'
 import { registerLazyRateLimitHandlers } from '../lazy-rate-limits-handlers'
 import { registerRuntimeHandlers } from '../runtime'
 import { registerRuntimeHostHandlers } from './runtime-host-handler-registration'
@@ -112,7 +111,7 @@ export async function registerCoreHandlers({
   automations,
   commitMessageAgentEnv,
   agentAwakeService,
-  crashReports,
+  crashReports: _crashReports,
   keybindings,
   lifecycleOptions = {},
   pluginService,
@@ -177,9 +176,6 @@ export async function registerCoreHandlers({
     registerLazySecondaryIpcHandlers(store, stats, runtime, keybindings)
     registerLazyLinearHandlers()
     registerLazyJiraHandlers(store, commitMessageAgentEnv)
-    if (crashReports) {
-      registerLazyCrashReportingHandlers(crashReports)
-    }
     registerNotificationHandlers(store, runtime)
     registerSettingsHandlers(store, agentAwakeService)
     app.once('will-quit', registerAgentCliAutoUpdate(runtime, store, ipcMain))

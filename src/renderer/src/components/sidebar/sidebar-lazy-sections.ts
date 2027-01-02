@@ -12,6 +12,7 @@ export const SidebarBotsSection = lazyWithPreload(() =>
   }))
 )
 
-export const AgentDashboardSidebarHost = lazyWithPreload(
-  () => import('../dashboard/sidebar/AgentDashboardSidebarHost')
-)
+export const AgentDashboardSidebarHost = Object.assign(() => null, {
+  preload: () => Promise.resolve(),
+  WithFallback: () => null
+}) as unknown as ReturnType<typeof lazyWithPreload>

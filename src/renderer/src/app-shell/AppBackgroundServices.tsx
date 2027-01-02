@@ -12,9 +12,6 @@ import { useBotsEnabled, useHasListedBot, useHasSyncedConnectorBot } from '../li
 import { isPairedWebClientWindow } from './chrome/desktop-window-chrome'
 import { RightSidebarBotBadgeSource } from '../components/right-sidebar/activity-bar/right-sidebar-bot-badge-source-lazy'
 
-const DashboardPopoutBridge = lazy(
-  () => import('../components/dashboard/popout-bridge/DashboardPopoutBridge')
-)
 // Session readiness never reverts, so mounting at ready matches the old enabled flag.
 const WorkspacePortScanner = lazy(() =>
   import('../components/ports/WorkspacePortScanner').then((module) => ({
@@ -61,10 +58,6 @@ const AgentListVerdictPublisher = lazy(
 /** Isolate high-churn subscriptions from App rendering; services outlive their consuming surfaces. */
 export function AppBackgroundServices(): React.JSX.Element {
   const workspaceSessionReady = useAppStoreKey('workspaceSessionReady')
-  const dashboardPopoutEnabled = useAppStoreKey(
-    'settings',
-    (settings) => settings?.experimentalAgentDashboardPopout === true
-  )
   // A browser client lists its phones too, but the server it is paired to publishes for them.
   const desktop = !isPairedWebClientWindow()
   const canPublishAgentList = desktop && Boolean(window.api.agentStatus?.publishListVerdicts)
@@ -108,11 +101,6 @@ export function AppBackgroundServices(): React.JSX.Element {
       <AiVaultTabTitleSyncGate />
       <TerminalSessionNameSyncGate />
       <SavedHostScopeWidenGate />
-      {dashboardPopoutEnabled ? (
-        <LazyBackgroundService boundaryId="app.background.dashboard-popout-bridge">
-          <DashboardPopoutBridge />
-        </LazyBackgroundService>
-      ) : null}
       {agentHibernationEnabled ? (
         <LazyBackgroundService boundaryId="app.background.agent-hibernation-gate">
           <AgentHibernationGate />
