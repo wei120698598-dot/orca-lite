@@ -166,7 +166,8 @@ export function createBunAotCliMarkerSync(options: {
 export function releaseAssetUrl(appVersion: string, assetName: string): string {
   const channel = getVersionChannel(appVersion)
   const repo = channel ? getReleaseRepoForChannel(channel) : MAIN_RELEASE_REPO
-  return `https://github.com/${repo}/releases/download/v${normalizeTagToVersion(appVersion)}/${assetName}`
+  const baseVersion = normalizeTagToVersion(appVersion).replace(/-(?:local|lite)(?:[.-].*)?$/, '')
+  return `https://github.com/${repo}/releases/download/v${baseVersion}/${assetName}`
 }
 
 export function bunAotRuntimeDownloadUrl(

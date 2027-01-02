@@ -5,10 +5,8 @@ import {
   Github,
   Keyboard,
   Loader2,
-  MessageSquareText,
   RefreshCw,
   RotateCw,
-  School,
   ScrollText
 } from 'lucide-react'
 import logo from '../../../../../../resources/logo.svg'
@@ -16,7 +14,6 @@ import { DiscordIcon } from '../../icons/DiscordIcon'
 import { useAppStore } from '@/store/index'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { DropdownMenuItem, DropdownMenuSeparator } from '@/components/ui/dropdown-menu'
-import { showOnboardingFromRenderer } from '../../onboarding/show-onboarding-event'
 import { SetupGuideProgressRing } from '../../setup-guide/SetupGuideProgressRing'
 import { useTranslate } from '@/i18n/use-translate'
 import {
@@ -144,12 +141,12 @@ export function MilestonesMenuItemContent({
 }
 
 export function HelpMenuItems({
-  milestones,
+  milestones: _milestones,
   scope,
   isRestartingOrca,
   onRestartOrca,
-  onOpenFeedback,
-  lastShowOnboardingAtRef
+  onOpenFeedback: _onOpenFeedback,
+  lastShowOnboardingAtRef: _lastShowOnboardingAtRef
 }: {
   milestones: SetupMilestones | null
   scope: HelpMenuScope
@@ -164,15 +161,6 @@ export function HelpMenuItems({
   const updateStatus = useAppStoreKey('updateStatus')
   const updateCheckModifiersRef = React.useRef(NO_UPDATE_CHECK_MODIFIERS)
   const updateCheckHint = getUpdateCheckHint()
-
-  const handleShowOnboarding = (): void => {
-    const now = Date.now()
-    if (now - lastShowOnboardingAtRef.current < 500) {
-      return
-    }
-    lastShowOnboardingAtRef.current = now
-    void showOnboardingFromRenderer()
-  }
 
   const openShortcutsSettings = (): void => {
     openSettingsTarget({ pane: 'shortcuts', repoId: null })
@@ -203,27 +191,6 @@ export function HelpMenuItems({
         {t('auto.components.sidebar.SidebarSettingsHelpMenu.e565171a7c', 'Keyboard Shortcuts')}
       </DropdownMenuItem>
       {showAll ? <DropdownMenuSeparator /> : null}
-      {showAll && !isWebClientLocation() ? (
-        <DropdownMenuItem onSelect={onOpenFeedback}>
-          <MessageSquareText className="size-3.5" />
-          {t('auto.components.sidebar.SidebarSettingsHelpMenu.4cf5b868d7', 'Send Feedback')}
-        </DropdownMenuItem>
-      ) : null}
-      {milestones ? <MilestonesMenuItemContent milestones={milestones} /> : null}
-      <DropdownMenuItem
-        className="whitespace-nowrap"
-        onClick={handleShowOnboarding}
-        onSelect={handleShowOnboarding}
-      >
-        <School className="size-3.5" />
-        {t('auto.components.sidebar.SidebarSettingsHelpMenu.b7e4d2a19c', 'Onboarding')}
-      </DropdownMenuItem>
-      {showAll ? (
-        <>
-          <HelpExternalMenuItems showInnerSeparator />
-          <DropdownMenuSeparator />
-        </>
-      ) : null}
       {/* The web client's update check does nothing. */}
       {isWebClientLocation() ? null : (
         <>

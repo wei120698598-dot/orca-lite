@@ -82,7 +82,8 @@ export function SplitPaneLanding({
   const [browserEnabled, emulatorEnabled] = useAppStoreWithHostStatuses((state, statuses) => {
     const policy = getWorkspaceClientCreationActionPolicy(state, worktreeId, statuses)
     return [
-      policy['managed-browser'].state === 'enabled',
+      state.settings?.builtInBrowserEnabled === true &&
+        policy['managed-browser'].state === 'enabled',
       state.settings?.mobileEmulatorEnabled !== false &&
         policy['mobile-emulator'].state === 'enabled'
     ] as const

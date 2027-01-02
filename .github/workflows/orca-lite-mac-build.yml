@@ -1,0 +1,118 @@
+name: Orca Lite macOS Build
+
+on:
+  workflow_dispatch:
+    inputs:
+      arch:
+        description: macOS architecture to build
+        required: true
+        default: arm64
+        type: choice
+        options:
+          - arm64
+          - x64
+  push:
+    branches: [lite/main]
+    tags: ['lite-v*']
+
+permissions:
+  contents: write
+
+jobs:
+  mac:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: arm64
+            runner: macos-15
+          - arch: x64
+            runner: macos-15-intel
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+        if: github.event_name == 'push' || inputs.arch == matrix.arch
+
+      - uses: actions/setup-node@v4
+        if: github.event_name == 'push' || inputs.arch == matrix.arch
+        with:
+          node-version: 24
+
+      - name: Enable pnpm
+        if: github.event_name == 'push' || inputs.arch == matrix.arch
+        run: corepack enable
+
+      - name: Install dependencies
+        if: github.event_name == 'push' || inputs.arch == matrix.arch
+        run: bash .github/scripts/install-desktop-dependencies.sh
+
+      - uses: ./.github/actions/install-mobile-dependencies
+        if: github.event_name == 'push' || inputs.arch == matrix.arch
+
+      - name: Setup signing keychain
+        if: github.event_name == 'push' || inputs.arch == matrix.arch
+        env:
+          MAC_CERTS: ${{ secrets.MAC_CERTS }}
+          MAC_CERTS_PASSWORD: ${{ secrets.MAC_CERTS_PASSWORD }}
+        run: |
+          KEYCHAIN="$RUNNER_TEMP/orca-lite-signing.keychain-db"
+          echo "$MAC_CERTS" | base64 --decode > "$RUNNER_TEMP/certs.p12"
+          security create-keychain -p "$MAC_CERTS_PASSWORD" "$KEYCHAIN"
+          security unlock-keychain -p "$MAC_CERTS_PASSWORD" "$KEYCHAIN"
+          security import "$RUNNER_TEMP/certs.p12" -k "$KEYCHAIN" -P "$MAC_CERTS_PASSWORD" -A -T /usr/bin/codesign -T /usr/bin/security
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$MAC_CERTS_PASSWORD" "$KEYCHAIN"
+          security list-keychains -d user -s "$KEYCHAIN" $(security list-keychains -d user | tr -d '"')
+          security default-keychain -s "$KEYCHAIN"
+          rm -f "$RUNNER_TEMP/certs.p12"
+
+      - name: Build and sign
+        if: github.event_name == 'push' || inputs.arch == matrix.arch
+        env:
+          CSC_NAME: 'Orca Lite Local Signing (LITELOCAL01)'
+          ORCA_COMPUTER_MACOS_SIGN_IDENTITY: 'Orca Lite Local Signing (LITELOCAL01)'
+          ORCA_BACKGROUND_LAUNCH: '1'
+        run: pnpm build:mac dmg zip --${{ matrix.arch }}
+
+      - name: Verify signature
+        if: github.event_name == 'push' || inputs.arch == matrix.arch
+        run: |
+          codesign --verify --deep --strict "dist/mac-${{ matrix.arch }}/Orca.app"
+          codesign -dvvv "dist/mac-${{ matrix.arch }}/Orca.app" 2>&1 | grep -E 'Authority|Signature|TeamIdentifier|CDHash'
+
+      - name: Package app bundle
+        if: github.event_name == 'push' || inputs.arch == matrix.arch
+        run: |
+          ditto -c -k --sequesterRsrc --keepParent \
+            "dist/mac-${{ matrix.arch }}/Orca.app" \
+            "dist/orca-lite-mac-${{ matrix.arch }}-Orca.app.zip"
+
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'push' || inputs.arch == matrix.arch
+        with:
+          name: orca-lite-mac-${{ matrix.arch }}
+          if-no-files-found: error
+          path: |
+            dist/orca-lite-mac-${{ matrix.arch }}-Orca.app.zip
+            dist/*.dmg
+            dist/*.zip
+
+  release:
+    needs: mac
+    if: startsWith(github.ref, 'refs/tags/lite-v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download macOS artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          merge-multiple: true
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            artifacts/*.dmg
+            artifacts/*.zip

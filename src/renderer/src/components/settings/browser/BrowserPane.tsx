@@ -29,6 +29,7 @@ import { BrowserProfileScopeSetting } from './profiles/BrowserProfileScopeSettin
 import { BrowserUserAgentSetting } from './BrowserUserAgentSetting'
 import { BrowserSitePermissionsSetting } from './BrowserSitePermissionsSetting'
 import { SettingsGroup } from '../section-layout/SettingsGroup'
+import { Switch } from '@/components/ui/switch'
 import { BrowserSessionCookiesSection } from './profiles/BrowserSessionCookiesSection'
 import { cancelBrowserSessionCookieScrollFrames } from './profiles/browser-session-cookie-scroll-frames'
 import { BrowserNewProfileDialog } from './profiles/BrowserNewProfileDialog'
@@ -250,6 +251,26 @@ export function BrowserPane({
 
   const pane = (
     <div ref={setBrowserPaneRootNode} className="space-y-10">
+      <SettingsGroup>
+        <div className="flex items-center justify-between gap-4 py-1">
+          <div className="space-y-0.5">
+            <div className="text-sm font-medium text-foreground">
+              {t('settings.browser.builtInBrowserEnabled.title', 'Built-in browser')}
+            </div>
+            <div className="text-xs text-muted-foreground">
+              {t(
+                'settings.browser.builtInBrowserEnabled.description',
+                'Enable the embedded browser and web preview tabs. Off by default to reduce memory usage.'
+              )}
+            </div>
+          </div>
+          <Switch
+            checked={settings.builtInBrowserEnabled === true}
+            onCheckedChange={(checked) => updateSettings({ builtInBrowserEnabled: checked })}
+          />
+        </div>
+      </SettingsGroup>
+
       {showBrowserUse ? (
         <SettingsGroup>
           <BrowserUseSetup
